@@ -2,14 +2,15 @@
 
 Libro web homenaje de poesía criolla, sonetos y cuentos para la jubilación de Roberto Castillo (Paranal). Se presenta en la despedida del 21 de diciembre de 2026, donde se entrega un cuadro impreso con la portada y un código QR hacia este libro.
 
-**URL pública (definitiva, impresa en el QR):** <https://jpgil.github.io/1000-versos-por-roberto/>
+**URL pública prevista (la que irá en el QR):** <https://jpgil.github.io/1000-versos-por-roberto/>
 
 > [!warning] URL fija
-> La URL ya está impresa en el cuadro. No renombrar el repositorio, no cambiar la cuenta ni desactivar GitHub Pages: cualquiera de esas acciones rompe el QR.
+> Una vez impreso el cuadro (15 dic 2026), no renombrar el repositorio, no cambiar la cuenta ni desactivar GitHub Pages: cualquiera de esas acciones rompe el QR.
 
 ## Estado
 
-- Publicada la portada provisoria («Próximamente»).
+- Portada provisoria («Próximamente») lista en local.
+- Pendiente: crear el repositorio en GitHub (público), hacer push y activar Pages desde `main`, en la raíz. Hasta entonces la URL no responde.
 - Pendiente (15–20 dic 2026): visor de doble hoja con paginación por estrofas y carga del manuscrito en `content/libro.md`.
 
 ## Estructura
