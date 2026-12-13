@@ -1,0 +1,48 @@
+---
+Title: Cómo escribir el manuscrito
+Updated: 2026-12-13
+---
+# Cómo escribir `content/libro.md`
+
+El libro entero sale de **un solo archivo Markdown**: `content/libro.md`. Se edita ahí, se ejecuta `node build.mjs` y el compilador regenera `index.html` (más `robots.txt` y `sitemap.xml`). No se edita `index.html` a mano.
+
+## Propiedades del libro (front matter)
+
+Van al inicio del archivo, entre dos líneas `---`.
+
+| Propiedad | Para qué sirve |
+| --- | --- |
+| `titulo`, `antetitulo`, `subtitulo`, `pie` | Textos de la portada. En el título, « por » se compone en cursiva y salta de línea. |
+| `idioma`, `descripcion`, `url` | Metadatos para buscadores y redes (`url` genera el `canonical` y el sitemap). |
+| `prosa` | Lista de capítulos escritos en prosa (se justifican y las líneas se unen en párrafos). |
+| `omitir` | Capítulos que no se publican (por ejemplo, el índice de trabajo del autor). |
+| `fuera_de_recuento` | Capítulos que no cuentan para los 1000 versos (introducción, colaboradores). |
+
+Los nombres de las listas deben coincidir con el título del capítulo, sin importar mayúsculas.
+
+## Estructura
+
+| Marca en Markdown | Resultado |
+| --- | --- |
+| `## I - SONETO` | Capítulo: empieza en hoja nueva y entra al índice. Un número romano inicial se muestra grande. |
+| `### Título` o `**TÍTULO**` | Pieza dentro de un capítulo. |
+| `*(aclaración)*` | Nota en cursiva bajo el título. |
+| `3` o `3 - *(aclaración)*` (línea sola) | Marca numerada, por ejemplo cada cueca o brindis. |
+| Líneas seguidas, sin línea en blanco | Una estrofa: **nunca se corta** entre dos hojas. |
+| Una línea en blanco | Separa estrofas (o párrafos, en los capítulos de prosa). |
+| `*Estrella:*`, `1 - *Lupchi:*` (línea sola) | Quién habla; no cuenta como verso. |
+| `---` | Salto de hoja forzado. |
+| `*cursiva*`, `**negrita**` | Énfasis dentro del texto. |
+
+Lo que se ignora al publicar: los callouts (`> [!success] …`, notas del autor), los comentarios `%% … %%` y los títulos de nivel 1.
+
+## Recuento de versos
+
+`node build.mjs --revisar` muestra los versos por capítulo y cuántos faltan para 1000, con el mismo criterio del autor: se cuentan los versos y las líneas de los cuentos, no los títulos ni las aclaraciones entre paréntesis.
+
+## Lectura y papel
+
+- **Laptop o pantalla ancha:** libro abierto con dos hojas; la hoja gira al pasar. Teclas: → ← Inicio Fin, I índice, F pantalla completa, H ayuda.
+- **Celular:** una hoja a la vez; se desliza o se toca el borde.
+- **Papel o PDF:** botón Imprimir o Cmd+P: hojas A5, un capítulo por página, folio al pie y estrofas sin cortar. `?imprimir` en la URL muestra ese texto continuo en pantalla.
+- **Buscadores y lectores de pantalla:** el HTML trae el texto completo ya escrito; no se carga nada por red. Si JavaScript falla, el libro se lee como una columna normal.

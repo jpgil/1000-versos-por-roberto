@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jpgil.github.io/1000-versos-por-roberto/sitemap.xml

@@ -9,33 +9,41 @@ Libro web homenaje de poesía criolla, sonetos y cuentos para la jubilación de 
 
 ## Estado
 
-- Portada provisoria («Próximamente») lista en local.
+- Compilador y visor listos en local: manuscrito completo (715 de 1000 versos) y lectura en laptop, celular e impresión.
 - Pendiente: crear el repositorio en GitHub (público), hacer push y activar Pages desde `main`, en la raíz. Hasta entonces la URL no responde.
-- Pendiente (15–20 dic 2026): visor de doble hoja con paginación por estrofas y carga del manuscrito en `content/libro.md`.
 
-## Estructura
+## Cómo funciona
 
-Sitio estático sin compilación (HTML, CSS y JavaScript sin dependencias), con el contenido separado de la presentación.
+Es un sitio **estático**, como Prezzme: el manuscrito está en Markdown y un script lo compila a un `index.html` autocontenido. No hay `fetch`, servidor ni dependencias; basta abrir `index.html` con doble clic o publicarlo tal cual.
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true}, "theme": "neutral", "themeVariables": {"fontSize": "11px"}}}%%
+flowchart LR
+    A[content/libro.md<br/>manuscrito] --> B[node build.mjs<br/>compilador]
+    B --> C[index.html<br/>texto completo]
+    C --> D[reader.js<br/>hojas en pantalla]
+    C --> E[book.css<br/>impresión A5]
+```
 
 | Archivo | Rol |
 | --- | --- |
-| `index.html` | Punto de entrada; trae la portada estática como respaldo. |
-| `book.css` | Presentación: papel marfil `#f5efe2`, tinta `#2b241d`, serif EB Garamond. |
-| `reader.js` | Lector: hoy aplica los textos de portada desde la configuración; luego, el visor. |
-| `content/libro.md` | Texto del libro en Markdown. |
-| `content/book.config.json` | Metadatos y textos de portada, y opciones del visor. |
-| `.nojekyll` | Hace que GitHub Pages sirva los archivos tal cual, sin Jekyll. |
+| `content/libro.md` | Manuscrito y propiedades del libro. |
+| `content/instrucciones.md` | Reglas para escribir el manuscrito (marcas, recuento, lectura y papel). |
+| `build.mjs` | Compilador (Node, sin dependencias): `libro.md` → `index.html`, `robots.txt`, `sitemap.xml`. |
+| `index.html` | **Generado.** Portada, índice y texto completo, con metadatos SEO. |
+| `reader.js` | Comportamiento: doble hoja en laptop, una hoja en celular, teclado, táctil, ayuda e imprimir. |
+| `book.css` | Presentación: papel marfil `#f5efe2`, tinta `#2b241d`, EB Garamond; reglas de impresión A5. |
+| `.nojekyll` | Hace que GitHub Pages sirva los archivos tal cual. |
 
-## Desarrollo local
-
-`reader.js` usa `fetch`, así que hay que servir la carpeta por HTTP en lugar de abrir el archivo directamente:
+## Uso
 
 ```bash
-python3 -m http.server 8000
+node build.mjs            # compila y muestra el recuento de versos
+node build.mjs --revisar  # solo el recuento
 ```
 
-Luego abrir <http://localhost:8000/>.
+Después de editar `content/libro.md` hay que recompilar y hacer commit de `index.html` junto con el manuscrito. Las reglas del manuscrito están en [content/instrucciones.md](content/instrucciones.md).
 
 ## Publicación
 
-GitHub Pages publica desde la rama `main`, en la raíz. Cada push a `main` actualiza el sitio en uno o dos minutos.
+GitHub Pages publica desde la rama `main`, en la raíz, sin paso de compilación en el servidor: lo que se publica es el `index.html` ya generado.
