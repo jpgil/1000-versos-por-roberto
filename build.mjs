@@ -253,6 +253,7 @@ ${cuerpoHtml}
 
 <p class="colofon">❦</p>
 </article>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
 <script src="reader.js"></script>
 </body>
 </html>

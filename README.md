@@ -9,12 +9,12 @@ Libro web homenaje de poesía criolla, sonetos y cuentos para la jubilación de 
 
 ## Estado
 
-- Compilador y visor listos en local: manuscrito completo (715 de 1000 versos) y lectura en laptop, celular e impresión.
+- Compilador y visor listos en local: manuscrito completo (715 de 1000 versos), hojas que se doblan al pasar (StPageFlip), letra del visor al 85 %, y lectura en laptop, celular e impresión.
 - Pendiente: crear el repositorio en GitHub (público), hacer push y activar Pages desde `main`, en la raíz. Hasta entonces la URL no responde.
 
 ## Cómo funciona
 
-Es un sitio **estático**, como Prezzme: el manuscrito está en Markdown y un script lo compila a un `index.html` autocontenido. No hay `fetch`, servidor ni dependencias; basta abrir `index.html` con doble clic o publicarlo tal cual.
+Es un sitio **estático**, como Prezzme: el manuscrito está en Markdown y un script lo compila a un `index.html` autocontenido. No hay `fetch` ni servidor: se publica tal cual. La única dependencia es la animación de página, [StPageFlip](https://github.com/Nodlik/StPageFlip) (`page-flip` 2.0.7, MIT), cargada desde jsDelivr con verificación de integridad (SRI); sin internet o si el CDN falla, el libro se lee como una columna de texto.
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true}, "theme": "neutral", "themeVariables": {"fontSize": "11px"}}}%%
@@ -31,7 +31,7 @@ flowchart LR
 | `content/instrucciones.md` | Reglas para escribir el manuscrito (marcas, recuento, lectura y papel). |
 | `build.mjs` | Compilador (Node, sin dependencias): `libro.md` → `index.html`, `robots.txt`, `sitemap.xml`. |
 | `index.html` | **Generado.** Portada, índice y texto completo, con metadatos SEO. |
-| `reader.js` | Comportamiento: doble hoja en laptop, una hoja en celular, teclado, táctil, ayuda e imprimir. |
+| `reader.js` | Comportamiento: pagina el texto y lo monta en StPageFlip (hojas que se doblan; doble hoja en laptop, una en celular), con teclado, táctil, ayuda e imprimir. |
 | `book.css` | Presentación: papel marfil `#f5efe2`, tinta `#2b241d`, EB Garamond; reglas de impresión A5. |
 | `.nojekyll` | Hace que GitHub Pages sirva los archivos tal cual. |
 

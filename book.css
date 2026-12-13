@@ -136,26 +136,14 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 
 #visor { position: fixed; inset: 0; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; }
 #escena { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
-#hojas {
-  position: relative;
-  width: calc(var(--pag-w) * 2);
-  height: var(--pag-h);
-  perspective: calc(var(--pag-w) * 5);
-  transition: transform 0.7s cubic-bezier(0.3, 0.1, 0.2, 1);
-}
-#visor.simple #hojas { width: var(--pag-w); }
-#hojas.solo-der { transform: translateX(calc(var(--pag-w) * -0.5)); }
-#hojas.solo-izq { transform: translateX(calc(var(--pag-w) * 0.5)); }
-
-.hoja { position: absolute; top: 0; width: var(--pag-w); height: var(--pag-h); }
-.hoja.izq { left: 0; }
-.hoja.der { left: var(--pag-w); }
-#visor.simple .hoja.izq { display: none; }
-#visor.simple .hoja.der { left: 0; }
+#libro { width: var(--pag-w); height: var(--pag-h); }
+#visor.doble #libro { width: calc(var(--pag-w) * 2); }
+#libro .page { background: var(--papel); overflow: hidden; box-shadow: 0 10px 30px rgba(43, 36, 29, 0.28); }
 
 .pagina {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: grid;
   grid-template-rows: 2.4em 1fr 2.4em;
   padding: 5% 10% 4%;
@@ -165,14 +153,13 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
   overflow: hidden;
   cursor: pointer;
 }
-#visor.doble .pagina { box-shadow: 0 1px 3px rgba(43, 36, 29, 0.18), 0 8px 28px rgba(43, 36, 29, 0.18); }
+/* Sombra del lomo sobre cada hoja */
 #visor.doble .pagina.impar::after,
 #visor.doble .pagina.par::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; pointer-events: none; }
-#visor.doble .pagina.impar::after { right: 0; background: linear-gradient(to left, rgba(43, 36, 29, 0.13), transparent); }
-#visor.doble .pagina.par::after { left: 0; background: linear-gradient(to right, rgba(43, 36, 29, 0.13), transparent); }
+#visor.doble .pagina.impar::after { right: 0; background: linear-gradient(to left, rgba(43, 36, 29, 0.11), transparent); }
+#visor.doble .pagina.par::after { left: 0; background: linear-gradient(to right, rgba(43, 36, 29, 0.11), transparent); }
 #visor.doble .pagina.blanca::after, #visor.doble .pagina-portada::after { display: none; }
 #visor.simple .pagina { padding: 4% 7% 3%; }
-@media (min-width: 601px) { #visor.simple .pagina { box-shadow: 0 8px 28px rgba(43, 36, 29, 0.2); } }
 
 .cabeza, .folio {
   align-self: center;
@@ -196,34 +183,6 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 .pagina-portada .cuerpo { display: flex; }
 .pagina-portada .portada { flex: 1; display: flex; }
 .pagina-portada .marco { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.5em 1em; font-size: 1.05em; }
-
-/* Hoja que gira (doble hoja) */
-.giro {
-  position: absolute;
-  top: 0;
-  width: var(--pag-w);
-  height: var(--pag-h);
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.35, 0.1, 0.25, 1);
-  z-index: 5;
-}
-.giro.desde-der { left: var(--pag-w); transform-origin: left center; }
-.giro.desde-izq { left: 0; transform-origin: right center; }
-.giro .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.giro .cara.dorso { transform: rotateY(180deg); }
-
-/* Cambio de hoja en una hoja (celular) */
-@keyframes entra-sig { from { opacity: 0; transform: translateX(8%); } to { opacity: 1; transform: none; } }
-@keyframes entra-ant { from { opacity: 0; transform: translateX(-8%); } to { opacity: 1; transform: none; } }
-@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
-.pagina.entra-sig { animation: entra-sig 0.28s ease-out; }
-.pagina.entra-ant { animation: entra-ant 0.28s ease-out; }
-.pagina.aparece { animation: aparece 0.35s ease-out; }
-
-@media (prefers-reduced-motion: reduce) {
-  #hojas, .giro { transition: none; }
-  .pagina.entra-sig, .pagina.entra-ant, .pagina.aparece { animation: none; }
-}
 
 /* Barra de navegación */
 #barra {
@@ -306,7 +265,7 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 #aviso.visible { opacity: 1; }
 
 #medidor { position: fixed; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
-#medidor .pagina { position: relative; width: var(--pag-w); height: var(--pag-h); }
+#medidor .pagina { width: var(--pag-w); height: var(--pag-h); }
 #sonda { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
 
 /* ------------------------------------------------------------------ */

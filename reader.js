@@ -1,6 +1,8 @@
 /*
- * Lector del libro: convierte el texto compilado (#texto) en hojas.
- * Sin dependencias, a la manera de Prezzme.
+ * Lector del libro: convierte el texto compilado (#texto) en hojas que se pasan
+ * con el efecto de página que se dobla, usando StPageFlip (page-flip, MIT), cargada
+ * desde un CDN en index.html. Si la biblioteca no carga, el libro se lee como una
+ * columna de texto normal (el HTML ya trae todo el texto).
  *
  * Marcado que espera (lo genera build.mjs desde content/libro.md):
  *   <article id="texto">
@@ -14,8 +16,9 @@
  *   </article>
  *
  * Modos (se eligen solos y se recalculan al cambiar el tamaño de la ventana):
- *   doble   pantalla ancha y apaisada: libro abierto, dos hojas, la hoja gira al pasar.
- *   simple  celular o pantalla angosta: una hoja a la vez; se desliza o se toca.
+ *   doble   pantalla ancha y apaisada: libro abierto, dos hojas.
+ *   simple  celular o pantalla angosta: una hoja a la vez.
+ * En ambos la hoja se arrastra con el mouse o el dedo, o se pasa con teclas y clics.
  *
  * Teclas: → Espacio AvPág siguiente · ← Mayús+Espacio RePág anterior · Inicio / Fin ·
  *         I índice · F pantalla completa · H o ? ayuda · Esc cierra la ayuda.
@@ -39,6 +42,10 @@
     raiz.classList.add('vista-impresion');
     return;
   }
+  if (!window.St || !window.St.PageFlip) {
+    raiz.classList.remove('visor'); // sin la biblioteca: lectura en columna
+    return;
+  }
   raiz.classList.add('visor');
 
   const PROPORCION = 0.68;               // ancho / alto de la hoja
@@ -56,7 +63,7 @@
   visor.id = 'visor';
   visor.setAttribute('aria-hidden', 'true'); // el texto completo sigue en #texto, legible por buscadores y lectores de pantalla
   visor.innerHTML =
-    '<div id="escena"><div id="hojas"><div class="hoja izq"></div><div class="hoja der"></div></div></div>' +
+    '<div id="escena"></div>' +
     '<nav id="barra" aria-label="Navegación del libro">' +
     '<button type="button" data-accion="anterior" aria-label="Página anterior" title="Página anterior (←)">‹</button>' +
     '<span id="indicador" aria-live="polite"></span>' +
@@ -89,9 +96,7 @@
   sonda.id = 'sonda';
   document.body.append(visor, ayuda, aviso, medidor, sonda);
 
-  const hojas = visor.querySelector('#hojas');
-  const ranuraIzq = visor.querySelector('.hoja.izq');
-  const ranuraDer = visor.querySelector('.hoja.der');
+  const escena = visor.querySelector('#escena');
   const indicador = visor.querySelector('#indicador');
   const botonAnt = visor.querySelector('[data-accion="anterior"]');
   const botonSig = visor.querySelector('[data-accion="siguiente"]');
@@ -103,7 +108,9 @@
   let capituloEn = {};   // id de capítulo → índice de página
   let medida = null;     // { doble, w, h, fuente }
   let pos = 0;           // primera página visible
-  let girando = null;    // función que termina el giro en curso
+  let libro = null;      // instancia de St.PageFlip
+  let contenedor = null; // elemento que contiene el libro
+  let ultimaReal = 0;    // última página con texto (puede haber una en blanco después)
 
   // ---------------------------------------------------------------- medidas
 
@@ -125,7 +132,7 @@
     }
     w = Math.floor(w);
     h = Math.floor(h);
-    const fuente = doble ? w * 0.043 : Math.max(15, Math.min(21, w * 0.047));
+    const fuente = 0.85 * (doble ? w * 0.043 : Math.max(15, Math.min(21, w * 0.047)));
     return { doble, w, h, fuente: Math.round(fuente * 10) / 10 };
   }
 
@@ -324,121 +331,86 @@
 
   // ---------------------------------------------------------------- vista
 
-  const total = () => paginas.length;
-  const ultima = () => total() - 1;
+  const ultima = () => ultimaReal;
 
-  // Primera página visible del pliego que contiene la página i.
+  // Primera página del pliego que contiene la página i (la portada va sola).
   function normalizar(i) {
     i = Math.max(0, Math.min(ultima(), i));
     if (!medida.doble) return i;
     return i === 0 ? 0 : (i % 2 ? i : i - 1);
   }
 
-  function visibles(p) {
-    if (!medida.doble) return { izq: null, der: paginas[p] };
-    if (p === 0) return { izq: null, der: paginas[0] };
-    return { izq: paginas[p] || null, der: paginas[p + 1] || null };
-  }
-
-  function siguienteDe(p) { return medida.doble ? (p === 0 ? 1 : p + 2) : p + 1; }
-  function anteriorDe(p) { return medida.doble ? (p <= 1 ? 0 : p - 2) : p - 1; }
-
-  function poner(ranura, pagina) {
-    ranura.textContent = '';
-    if (pagina) ranura.appendChild(pagina);
-  }
-
-  function actualizarHojas(p) {
-    const v = visibles(p);
-    hojas.classList.toggle('solo-der', medida.doble && !v.izq);
-    hojas.classList.toggle('solo-izq', medida.doble && !!v.izq && !v.der);
-  }
+  const siguienteDe = (p) => (medida.doble ? (p === 0 ? 1 : p + 2) : p + 1);
 
   function actualizarBarra() {
-    const v = visibles(pos);
     let txt;
     if (pos === 0) txt = 'Portada';
-    else if (medida.doble && v.izq && v.der) txt = `${pos}–${pos + 1} de ${ultima()}`;
+    else if (medida.doble && pos + 1 <= ultima()) txt = `${pos}–${pos + 1} de ${ultima()}`;
     else txt = `${pos} de ${ultima()}`;
     indicador.textContent = txt;
     botonAnt.disabled = pos === 0;
     botonSig.disabled = siguienteDe(pos) > ultima();
-    const hash = pos === 0 ? ' ' : '#pag=' + pos;
-    if (location.hash !== hash.trim()) history.replaceState(null, '', hash === ' ' ? location.pathname + location.search : hash);
+    const hash = pos === 0 ? '' : '#pag=' + pos;
+    if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
   }
 
-  function mostrar(p, efecto) {
-    if (girando) girando();
-    p = normalizar(p);
-    const anterior = pos;
-    pos = p;
-    const v = visibles(p);
-    const animar = !sinMovimiento.matches && efecto;
+  // Monta las hojas en la biblioteca. Cada hoja va dentro de un contenedor .page
+  // (el que maneja la biblioteca) para que sus estilos no choquen con los míos.
+  function montar(inicio) {
+    if (libro) { try { libro.destroy(); } catch (e) { /* ya estaba suelto */ } libro = null; }
+    escena.textContent = '';
+    contenedor = document.createElement('div');
+    contenedor.id = 'libro';
+    escena.appendChild(contenedor);
 
-    if (medida.doble && animar && (efecto === 'sig' || efecto === 'ant') && Math.abs(p - anterior) <= 2) {
-      girar(anterior, p, efecto);
-    } else {
-      poner(ranuraIzq, v.izq);
-      poner(ranuraDer, v.der);
-      [v.izq, v.der].forEach((pg) => {
-        if (!pg) return;
-        pg.classList.remove('entra-sig', 'entra-ant', 'aparece');
-        if (animar) {
-          void pg.offsetWidth;
-          pg.classList.add(medida.doble ? 'aparece' : (efecto === 'ant' ? 'entra-ant' : efecto === 'sig' ? 'entra-sig' : 'aparece'));
-        }
-      });
+    const elementos = paginas.map((p, i) => {
+      const e = document.createElement('div');
+      e.className = 'page';
+      if (i === 0) e.dataset.density = 'hard'; // la tapa se dobla rígida
+      e.appendChild(p);
+      return e;
+    });
+    ultimaReal = paginas.length - 1;
+    // Con tapa, el último pliego debe quedar completo: se agrega una hoja en blanco si hace falta.
+    if (medida.doble && paginas.length % 2 === 0) {
+      const b = document.createElement('div');
+      b.className = 'page';
+      b.appendChild(nuevaPagina('blanca'));
+      elementos.push(b);
     }
-    actualizarHojas(p);
+    elementos.forEach((e) => contenedor.appendChild(e));
+
+    libro = new window.St.PageFlip(contenedor, {
+      width: medida.w,
+      height: medida.h,
+      size: 'fixed',
+      showCover: true,
+      usePortrait: true,
+      startPage: inicio,
+      drawShadow: true,
+      maxShadowOpacity: 0.45,
+      flippingTime: sinMovimiento.matches ? 1 : 900,
+      mobileScrollSupport: false,
+      useMouseEvents: true,
+      swipeDistance: 25,
+      showPageCorners: !sinMovimiento.matches,
+      disableFlipByClick: false,
+      clickEventForward: true,
+    });
+    libro.loadFromHTML(elementos);
+    libro.on('flip', (e) => { pos = normalizar(e.data); actualizarBarra(); });
+    libro.on('changeOrientation', () => actualizarBarra());
+  }
+
+  function irA(p) {
+    p = normalizar(p);
+    if (!libro) return;
+    if (sinMovimiento.matches) libro.turnToPage(p); else libro.flip(p);
+    pos = p;
     actualizarBarra();
   }
-
-  // Giro de hoja en doble página: una hoja con frente y dorso rota sobre el lomo.
-  function girar(desde, hasta, sentido) {
-    const antes = visibles(desde);
-    const despues = visibles(hasta);
-    const giro = document.createElement('div');
-    giro.className = 'giro ' + (sentido === 'sig' ? 'desde-der' : 'desde-izq');
-    const frente = document.createElement('div');
-    frente.className = 'cara frente';
-    const dorso = document.createElement('div');
-    dorso.className = 'cara dorso';
-    giro.append(frente, dorso);
-
-    if (sentido === 'sig') {
-      poner(ranuraIzq, antes.izq);
-      poner(ranuraDer, despues.der);
-      if (antes.der) frente.appendChild(antes.der);
-      if (despues.izq) dorso.appendChild(despues.izq);
-    } else {
-      poner(ranuraDer, antes.der);
-      poner(ranuraIzq, despues.izq);
-      if (antes.izq) frente.appendChild(antes.izq);
-      if (despues.der) dorso.appendChild(despues.der);
-    }
-    hojas.appendChild(giro);
-    void giro.offsetWidth;
-    giro.style.transform = `rotateY(${sentido === 'sig' ? -180 : 180}deg)`;
-
-    let hecho = false;
-    const terminar = () => {
-      if (hecho) return;
-      hecho = true;
-      girando = null;
-      giro.remove();
-      poner(ranuraIzq, despues.izq);
-      poner(ranuraDer, despues.der);
-    };
-    girando = terminar;
-    giro.addEventListener('transitionend', terminar, { once: true });
-    setTimeout(terminar, 1000);
-  }
-
-  // ---------------------------------------------------------------- navegación
-
-  const siguiente = () => { const p = siguienteDe(pos); if (p <= ultima()) mostrar(p, 'sig'); };
-  const anterior = () => { if (pos > 0) mostrar(anteriorDe(pos), 'ant'); };
-  const irA = (p) => mostrar(p, 'salto');
+  const siguiente = () => { if (siguienteDe(pos) <= ultima()) libro.flipNext('bottom'); };
+  const anterior = () => { if (pos > 0) libro.flipPrev('bottom'); };
   const paginaIndice = () => Math.max(0, paginas.findIndex((p) => p.matches('.pagina-indice')));
 
   function pantallaCompleta() {
@@ -485,42 +457,19 @@
 
   ayuda.addEventListener('click', () => alternarAyuda(false));
 
-  let toque = null;
-  let ignorarClic = false;
-  visor.querySelector('#escena').addEventListener('click', (e) => {
-    if (ignorarClic) { ignorarClic = false; return; }
-    const enlace = e.target.closest('a[data-ir]');
-    if (enlace) {
-      e.preventDefault();
-      const n = capituloEn[enlace.dataset.ir];
-      if (n !== undefined) irA(n);
-      return;
-    }
-    if (e.target.closest('a')) return;
-    if (String(window.getSelection())) return;
-    if (medida.doble) {
-      const caja = hojas.getBoundingClientRect();
-      if (e.clientX < caja.left + caja.width / 2) anterior(); else siguiente();
-    } else {
-      if (e.clientX < window.innerWidth * 0.3) anterior(); else siguiente();
-    }
+  // La biblioteca pasa la hoja con cualquier clic; los enlaces del índice no deben llegarle.
+  ['mousedown', 'mouseup', 'touchstart', 'touchend'].forEach((tipo) => {
+    escena.addEventListener(tipo, (e) => {
+      if (e.target.closest && e.target.closest('a[data-ir]')) e.stopPropagation();
+    }, true);
   });
-
-  document.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) { toque = null; return; }
-    toque = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, { passive: true });
-  document.addEventListener('touchend', (e) => {
-    if (!toque || !ayuda.hidden) return;
-    const dx = e.changedTouches[0].clientX - toque.x;
-    const dy = e.changedTouches[0].clientY - toque.y;
-    toque = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      ignorarClic = true;
-      setTimeout(() => { ignorarClic = false; }, 400);
-      dx < 0 ? siguiente() : anterior();
-    }
-  }, { passive: true });
+  escena.addEventListener('click', (e) => {
+    const enlace = e.target.closest('a[data-ir]');
+    if (!enlace) return;
+    e.preventDefault();
+    const n = capituloEn[enlace.dataset.ir];
+    if (n !== undefined) irA(n);
+  });
 
   // ---------------------------------------------------------------- inicio y cambios de tamaño
 
@@ -543,12 +492,14 @@
     const nueva = medir();
     if (medida && nueva.doble === medida.doble && nueva.w === medida.w && nueva.h === medida.h && nueva.fuente === medida.fuente) return;
     const ancla = conservar ? anclaActual() : null;
-    if (girando) girando();
     medida = nueva;
     aplicarMedida(medida);
     paginar();
-    pos = 0;
-    mostrar(ancla === null ? posicionInicial() : paginaDeAncla(ancla), null);
+    ultimaReal = paginas.length - 1;
+    const inicio = normalizar(ancla === null ? posicionInicial() : paginaDeAncla(ancla));
+    pos = inicio;
+    montar(inicio);
+    actualizarBarra();
   }
 
   function posicionInicial() {
@@ -566,7 +517,7 @@
   });
   window.addEventListener('hashchange', () => {
     const p = posicionInicial();
-    if (p !== pos) irA(p);
+    if (normalizar(p) !== pos) irA(p);
   });
 
   function avisar(mensaje) {
