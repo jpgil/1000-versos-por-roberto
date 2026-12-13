@@ -4,7 +4,7 @@ Biblioteca que compila un libro escrito en Markdown a una página estática y lo
 
 | Archivo | Rol |
 | --- | --- |
-| `build.mjs` | Compilador (Node, sin dependencias). Lee `content/libro.md` de la carpeta del libro y escribe `index.html`, `robots.txt` y `sitemap.xml`. |
+| `build.mjs` | Compilador (Node, sin dependencias). Lee `content/libro.md` de la carpeta del libro y escribe `<salida>/index.html` (por defecto `artefactos/`, propiedad `salida`), `robots.txt` y `sitemap.xml`. |
 | `reader.js` | Lector: pagina el texto y lo monta con [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT, desde jsDelivr). |
 | `book.css` | Estructura: paginación, visor, barra, impresión A5. Solo trae valores neutros. |
 | `themes/libro-antiguo.css` | **Tema actual**: papel marfil, tinta sepia, EB Garamond, versalitas y adornos. |
@@ -19,7 +19,7 @@ node chillka-js/build.mjs --revisar  # solo el recuento de versos
 node chillka-js/build.mjs ruta/libro # compila otra carpeta
 ```
 
-El `index.html` generado enlaza `chillka-js/book.css` y `chillka-js/reader.js` con rutas relativas, así que la carpeta debe publicarse junto con él.
+El `index.html` generado enlaza `book.css` y `reader.js` con rutas relativas a `chillka-js/` (el compilador calcula la ruta según `salida`), así que la carpeta debe publicarse junto con él.
 
 ## Ajustes
 

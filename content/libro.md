@@ -4,7 +4,10 @@ antetitulo: Libro homenaje
 subtitulo: Poesía criolla, sonetos y cuentos
 pie: Paranal · 2026
 idioma: es
-url: https://jpgil.github.io/1000-versos-por-roberto/
+url: https://jpgil.github.io/1000-versos-por-roberto/artefactos/
+sitio: https://jpgil.github.io/1000-versos-por-roberto/
+salida: artefactos
+redireccion: si
 descripcion: Libro homenaje a Roberto Castillo, jubilado de Paranal: poesía criolla, sonetos, cuecas, décimas y cuentos.
 prosa:
   - INTRODUCCIÓN

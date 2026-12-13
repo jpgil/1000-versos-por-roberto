@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Compilador del libro: content/libro.md  →  index.html
+ * Compilador del libro: content/libro.md  →  <salida>/index.html
  *
  * Uso (desde la carpeta del libro):
  *        node chillka-js/build.mjs             compila y muestra el recuento de versos
@@ -14,14 +14,14 @@
  * (#texto). reader.js lo pagina en pantalla (doble hoja o una hoja) y,
  * al imprimir, book.css usa el mismo flujo con saltos de página de papel.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join, resolve, relative, sep } from 'node:path';
 
 // La carpeta del libro es el primer argumento (por defecto, la carpeta actual).
 const argumentos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const raiz = resolve(argumentos[0] || process.cwd());
 const FUENTE = join(raiz, 'content', 'libro.md');
-const SALIDA = join(raiz, 'index.html');
+let rutaLib = 'chillka-js';   // ruta (relativa al index.html generado) de la carpeta chillka-js
 const META = 1000;
 
 // ---------------------------------------------------------------------------
@@ -226,8 +226,8 @@ ${props.url ? `<link rel="canonical" href="${t('url')}">\n<meta property="og:url
 <meta name="theme-color" content="#f5efe2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="chillka-js/book.css">
-<link rel="stylesheet" href="chillka-js/themes/${escapar(props.tema || 'libro-antiguo')}.css">
+<link rel="stylesheet" href="${rutaLib}/book.css">
+<link rel="stylesheet" href="${rutaLib}/themes/${escapar(props.tema || 'libro-antiguo')}.css">
 <script>document.documentElement.classList.add('visor');</script>
 </head>
 <body>
@@ -258,7 +258,7 @@ ${cuerpoHtml}
 <p class="colofon">❦</p>
 </article>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
-<script src="chillka-js/reader.js"></script>
+<script src="${rutaLib}/reader.js"></script>
 </body>
 </html>
 `;
@@ -280,9 +280,27 @@ console.log(`  (· = fuera del recuento)`);
 console.log(`Total: ${poemas} versos en poemas + ${cuentos} líneas en cuentos = ${total} (faltan ${Math.max(0, META - total)} para ${META}).`);
 
 if (!process.argv.includes('--revisar')) {
-  writeFileSync(SALIDA, pagina(resultado));
-  const url = resultado.props.url;
-  writeFileSync(join(raiz, 'robots.txt'), `User-agent: *\nAllow: /\n${url ? `Sitemap: ${url}sitemap.xml\n` : ''}`);
+  const props = resultado.props;
+  // «salida»: carpeta de los artefactos generados («.» = la raíz del repositorio).
+  const salida = (props.salida || 'artefactos').replace(/^\.?\/+|\/+$/g, '') || '.';
+  const carpeta = resolve(raiz, salida);
+  const enRaiz = carpeta === raiz;
+  rutaLib = (relative(carpeta, join(raiz, 'chillka-js')) || '.').split(sep).join('/');
+  mkdirSync(carpeta, { recursive: true });
+  writeFileSync(join(carpeta, 'index.html'), pagina(resultado));
+
+  // robots.txt y sitemap.xml tienen que estar en la raíz del sitio. «sitio» es esa URL base;
+  // si no se indica, se deduce quitando «salida» del final de «url».
+  const url = props.url;
+  const sitio = props.sitio || (url && !enRaiz ? url.replace(new RegExp(salida.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/?$'), '') : url) || '';
+  writeFileSync(join(raiz, 'robots.txt'), `User-agent: *\nAllow: /\n${sitio ? `Sitemap: ${sitio}sitemap.xml\n` : ''}`);
   if (url) writeFileSync(join(raiz, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc></url>\n</urlset>\n`);
-  console.log(`Escrito ${SALIDA.replace(raiz + '/', '')} · ${resultado.indice.length} capítulos.`);
+
+  // «redireccion»: si el libro no está en la raíz, un index.html mínimo en la raíz redirige a él (por defecto, sí).
+  const redirige = !enRaiz && String(props.redireccion ?? 'si').toLowerCase() !== 'no';
+  if (redirige) {
+    const destino = salida + '/';
+    writeFileSync(join(raiz, 'index.html'), `<!DOCTYPE html>\n<html lang="${escapar(props.idioma || 'es')}"><head><meta charset="utf-8"><title>${escapar(props.titulo || 'Libro')}</title>\n<meta http-equiv="refresh" content="0; url=${destino}">\n<link rel="canonical" href="${url || destino}">\n<meta name="robots" content="noindex">\n</head><body><p><a href="${destino}">Abrir el libro</a></p></body></html>\n`);
+  }
+  console.log(`Escrito ${join(salida, 'index.html')}${redirige ? ' (+ index.html de redirección en la raíz)' : ''} · ${resultado.indice.length} capítulos.`);
 }

@@ -4,7 +4,7 @@ Updated: 2026-12-13
 ---
 # Cómo escribir `content/libro.md`
 
-El libro entero sale de **un solo archivo Markdown**: `content/libro.md`. Se edita ahí, se ejecuta `node chillka-js/build.mjs` y el compilador regenera `index.html` (más `robots.txt` y `sitemap.xml`). No se edita `index.html` a mano.
+El libro entero sale de **un solo archivo Markdown**: `content/libro.md`. Se edita ahí, se ejecuta `node chillka-js/build.mjs` y el compilador regenera `artefactos/index.html` (el libro), más `robots.txt`, `sitemap.xml` y un `index.html` de redirección en la raíz. Nada de eso se edita a mano.
 
 ## Propiedades del libro (front matter)
 
@@ -14,7 +14,10 @@ Van al inicio del archivo, entre dos líneas `---`.
 | --- | --- |
 | `titulo`, `antetitulo`, `subtitulo`, `pie` | Textos de la portada. En el título, « por » se compone en cursiva y salta de línea. |
 | `tema` | Tema visual de `chillka-js/themes/` (por defecto, `libro-antiguo`). |
-| `idioma`, `descripcion`, `url` | Metadatos para buscadores y redes (`url` genera el `canonical` y el sitemap). |
+| `idioma`, `descripcion`, `url` | Metadatos para buscadores y redes. `url` es la dirección pública del libro (la del QR) y genera el `canonical` y el sitemap. |
+| `salida` | Carpeta donde se escribe el libro generado (por defecto, `artefactos`; `.` = la raíz del repositorio). |
+| `sitio` | URL de la raíz del sitio, donde viven `robots.txt` y `sitemap.xml`. Si falta, se deduce de `url` quitando `salida`. |
+| `redireccion` | `si` (por defecto) o `no`: si el libro no está en la raíz, deja allí un `index.html` que redirige a él. |
 | `prosa` | Lista de capítulos escritos en prosa (se justifican y las líneas se unen en párrafos). |
 | `omitir` | Capítulos que no se publican (por ejemplo, el índice de trabajo del autor). |
 | `fuera_de_recuento` | Capítulos que no cuentan para los 1000 versos (introducción, colaboradores). |
