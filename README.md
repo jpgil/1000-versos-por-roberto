@@ -19,27 +19,29 @@ Es un sitio **estático**, como Prezzme: el manuscrito está en Markdown y un sc
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true}, "theme": "neutral", "themeVariables": {"fontSize": "11px"}}}%%
 flowchart LR
-    A[content/libro.md<br/>manuscrito] --> B[node build.mjs<br/>compilador]
+    A[content/libro.md<br/>manuscrito] --> B[chillka-js/build.mjs<br/>compilador]
     B --> C[index.html<br/>texto completo]
-    C --> D[reader.js<br/>hojas en pantalla]
-    C --> E[book.css<br/>impresión A5]
+    C --> D[chillka-js/reader.js<br/>hojas en pantalla]
+    C --> E[chillka-js/book.css<br/>impresión A5]
 ```
 
 | Archivo | Rol |
 | --- | --- |
 | `content/libro.md` | Manuscrito y propiedades del libro. |
 | `content/instrucciones.md` | Reglas para escribir el manuscrito (marcas, recuento, lectura y papel). |
-| `build.mjs` | Compilador (Node, sin dependencias): `libro.md` → `index.html`, `robots.txt`, `sitemap.xml`. |
+| `chillka-js/` | **Biblioteca lectora** (fuente), pensada para separarse después como biblioteca independiente. Ver [chillka-js/README.md](chillka-js/README.md). |
+| `chillka-js/build.mjs` | Compilador (Node, sin dependencias): `libro.md` → `index.html`, `robots.txt`, `sitemap.xml`. |
 | `index.html` | **Generado.** Portada, índice y texto completo, con metadatos SEO. |
-| `reader.js` | Comportamiento: pagina el texto y lo monta en StPageFlip (hojas que se doblan; doble hoja en laptop, una en celular), con teclado, táctil, ayuda e imprimir. |
-| `book.css` | Presentación: papel marfil `#f5efe2`, tinta `#2b241d`, EB Garamond; reglas de impresión A5. |
+| `chillka-js/reader.js` | Comportamiento: pagina el texto y lo monta en StPageFlip (hojas que se doblan; doble hoja en laptop, una en celular), con teclado, táctil, ayuda e imprimir. |
+| `chillka-js/book.css` | Estructura del visor y reglas de impresión A5. |
+| `chillka-js/themes/libro-antiguo.css` | Tema actual: papel marfil `#f5efe2`, tinta `#2b241d`, EB Garamond. |
 | `.nojekyll` | Hace que GitHub Pages sirva los archivos tal cual. |
 
 ## Uso
 
 ```bash
-node build.mjs            # compila y muestra el recuento de versos
-node build.mjs --revisar  # solo el recuento
+node chillka-js/build.mjs            # compila y muestra el recuento de versos
+node chillka-js/build.mjs --revisar  # solo el recuento
 ```
 
 Después de editar `content/libro.md` hay que recompilar y hacer commit de `index.html` junto con el manuscrito. Las reglas del manuscrito están en [content/instrucciones.md](content/instrucciones.md).

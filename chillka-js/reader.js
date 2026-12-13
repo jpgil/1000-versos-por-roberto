@@ -1,5 +1,5 @@
 /*
- * Lector del libro: convierte el texto compilado (#texto) en hojas que se pasan
+ * chillka-js · lector del libro: convierte el texto compilado (#texto) en hojas que se pasan
  * con el efecto de página que se dobla, usando StPageFlip (page-flip, MIT), cargada
  * desde un CDN en index.html. Si la biblioteca no carga, el libro se lee como una
  * columna de texto normal (el HTML ya trae todo el texto).
@@ -23,7 +23,7 @@
  * Teclas: → Espacio AvPág siguiente · ← Mayús+Espacio RePág anterior · Inicio / Fin ·
  *         I índice · F pantalla completa · H o ? ayuda · Esc cierra la ayuda.
  * Ratón: clic en la hoja derecha avanza, en la izquierda retrocede; también se arrastra.
- * Táctil: deslizar a izquierda o derecha, o tocar (el borde izquierdo retrocede).
+ * Celular: sin animación de hoja; se toca el lado derecho (avanza) o izquierdo (retrocede), o se usan las flechas de la barra.
  *
  * Dirección: #pag=N abre la página N; #cap-N abre el capítulo N.
  * Impresión: Cmd+P (Ctrl+P) o el botón Imprimir usan el texto continuo con
@@ -48,11 +48,19 @@
   }
   raiz.classList.add('visor');
 
+  const TIEMPO_GIRO = 600;               // duración del giro de la hoja, en milisegundos (900 = velocidad original; menor = más rápido)
   const PROPORCION = 0.68;               // ancho / alto de la hoja
   const ARRASTRE = '.capitulo, .pieza, .nota, .marca'; // no quedan al pie de una hoja
   const PALABRAS_MIN = 6;                // mínimo de palabras para cortar un párrafo
   const tituloLibro = document.title;
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Preferencias del lector (se guardan en el navegador).
+  const ESCALAS = [0.85, 1, 1.15, 1.3, 1.5];
+  const guardado = (k, d) => { try { const v = localStorage.getItem('versos.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const guardar = (k, v) => { try { localStorage.setItem('versos.' + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } };
+  let escala = ESCALAS.includes(guardado('escala', 1)) ? guardado('escala', 1) : 1; // 1 = tamaño original
+  let juntos = guardado('juntos', false) === true;                                    // estrofas sin partir entre hojas (por defecto, pueden partirse)
 
   const fuentes = Array.from(texto.children);
   fuentes.forEach((b, i) => { b.dataset.src = i; });
@@ -70,9 +78,8 @@
     '<button type="button" data-accion="siguiente" aria-label="Página siguiente" title="Página siguiente (→)">›</button>' +
     '<span class="sep"></span>' +
     '<button type="button" data-accion="indice" title="Índice (I)">Índice</button>' +
-    '<button type="button" data-accion="pantalla" title="Pantalla completa (F)">⤢<span class="texto-largo"> Pantalla</span></button>' +
-    '<button type="button" data-accion="imprimir" title="Imprimir o guardar en PDF">⎙<span class="texto-largo"> Imprimir</span></button>' +
-    '<button type="button" data-accion="ayuda" aria-label="Ayuda" title="Ayuda (H)">?</button>' +
+        '<button type="button" data-accion="ajustes" class="aa" title="Tamaño de letra y estrofas" aria-haspopup="true"><span class="aa-g">A</span><span class="aa-p">a</span></button>' +
+    '<button type="button" data-accion="ayuda" class="ayuda-b" aria-label="Ayuda" title="Ayuda (H)">?</button>' +
     '</nav>';
   const ayuda = document.createElement('div');
   ayuda.id = 'ayuda';
@@ -85,9 +92,19 @@
     '<dt><kbd>I</kbd></dt><dd>Índice</dd>' +
     '<dt><kbd>F</kbd></dt><dd>Pantalla completa</dd>' +
     '<dt>Clic</dt><dd>En la hoja derecha pasa la página; en la izquierda retrocede</dd>' +
-    '<dt>Celular</dt><dd>Desliza la hoja, o toca: a la derecha avanza, al borde izquierdo retrocede</dd>' +
-    '<dt>Papel</dt><dd>Botón Imprimir o <kbd>Cmd</kbd>+<kbd>P</kbd>: hojas A5, un capítulo por página</dd>' +
+    '<dt>Celular</dt><dd>Toca el lado derecho para avanzar y el izquierdo para retroceder, o usa las flechas de abajo</dd>' +
+    '<dt>aA</dt><dd>Tamaño de letra y opción de mantener las estrofas juntas</dd>' +
+    '<dt>Papel</dt><dd><kbd>Cmd</kbd>+<kbd>P</kbd>: hojas A5, un capítulo por página</dd>' +
     '</dl><p>Toca en cualquier parte para cerrar</p></div>';
+  const ajustes = document.createElement('div');
+  ajustes.id = 'ajustes';
+  ajustes.hidden = true;
+  ajustes.innerHTML =
+    '<div class="fila"><span>Letra</span>' +
+    '<button type="button" data-ajuste="menos" aria-label="Letra más pequeña">A−</button>' +
+    '<output id="escala-valor" aria-live="polite"></output>' +
+    '<button type="button" data-ajuste="mas" aria-label="Letra más grande">A+</button></div>' +
+    '<label class="fila"><input type="checkbox" id="opcion-juntos"> <span>Mantener las estrofas juntas</span></label>';
   const aviso = document.createElement('div');
   aviso.id = 'aviso';
   const medidor = document.createElement('div');
@@ -95,13 +112,12 @@
   medidor.setAttribute('aria-hidden', 'true');
   const sonda = document.createElement('div');
   sonda.id = 'sonda';
-  document.body.append(visor, ayuda, aviso, medidor, sonda);
+  document.body.append(visor, ajustes, ayuda, aviso, medidor, sonda);
 
   const escena = visor.querySelector('#escena');
   const indicador = visor.querySelector('#indicador');
   const botonAnt = visor.querySelector('[data-accion="anterior"]');
   const botonSig = visor.querySelector('[data-accion="siguiente"]');
-  if (!document.fullscreenEnabled) visor.querySelector('[data-accion="pantalla"]').remove();
 
   // ---------------------------------------------------------------- estado
 
@@ -133,8 +149,8 @@
     }
     w = Math.floor(w);
     h = Math.floor(h);
-    const fuente = 0.85 * (doble ? w * 0.043 : Math.max(15, Math.min(21, w * 0.047)));
-    return { doble, w, h, fuente: Math.round(fuente * 10) / 10 };
+    const fuente = escala * (doble ? w * 0.043 : Math.max(15, Math.min(21, w * 0.047)));
+    return { doble, w, h, juntos, fuente: Math.round(fuente * 10) / 10 };
   }
 
   function aplicarMedida(m) {
@@ -225,9 +241,9 @@
     }
 
     // Corta una estrofa por versos (solo si no cabe ni en una hoja entera).
-    function cortarEstrofa(n) {
+    function cortarEstrofa(n, minimo = 1) {
       const versos = Array.from(n.children);
-      for (let k = versos.length - 1; k >= 1; k--) {
+      for (let k = versos.length - minimo; k >= minimo; k--) {
         const a = n.cloneNode(false);
         versos.slice(0, k).forEach((v) => a.appendChild(v.cloneNode(true)));
         cuerpo().appendChild(a);
@@ -268,6 +284,16 @@
             continue;
           }
         }
+        // Estrofas opcionalmente partibles: se corta por versos (mínimo 2 en cada hoja).
+        if (!medida.juntos && n.matches('.estrofa') && !vacia() && !soloTitulos) {
+          const partes = cortarEstrofa(n, 2);
+          if (partes) {
+            cuerpo().appendChild(partes[0]);
+            cerrar(); abrir();
+            cola.unshift(partes[1]);
+            continue;
+          }
+        }
         if (!vacia() && !soloTitulos) {
           const arrastre = hijos.slice(desde);
           arrastre.forEach((e) => e.remove());
@@ -295,7 +321,33 @@
         continue;
       }
       if (fuente.matches('.indice')) {
-        cerrar(); abrir('pagina-indice'); cuerpo().appendChild(clonar(fuente)); cerrar();
+        // El índice puede ocupar varias hojas: las entradas se reparten entre ellas.
+        cerrar();
+        const titulo = fuente.querySelector('.indice-titulo');
+        let ol = null;
+        const nuevaHojaIndice = (conTitulo) => {
+          abrir('pagina-indice');
+          const nav = fuente.cloneNode(false);
+          nav.removeAttribute('id');
+          if (conTitulo && titulo) nav.appendChild(titulo.cloneNode(true));
+          ol = document.createElement('ol');
+          nav.appendChild(ol);
+          cuerpo().appendChild(nav);
+        };
+        nuevaHojaIndice(true);
+        for (const li of fuente.querySelectorAll('li')) {
+          const copia = li.cloneNode(true);
+          const num = copia.querySelector('.ind-pagina');
+          if (num) num.textContent = '000'; // se mide con un número de relleno; los reales se escriben después
+          ol.appendChild(copia);
+          if (!cabe() && ol.children.length > 1) {
+            copia.remove();
+            cerrar();
+            nuevaHojaIndice(false);
+            ol.appendChild(copia);
+          }
+        }
+        cerrar();
         continue;
       }
       if (fuente.matches('hr.salto')) { cerrar(); continue; }
@@ -320,12 +372,12 @@
         cabeza = medida.doble && i % 2 ? tituloLibro : p.dataset.capitulo;
       }
       p.querySelector('.cabeza').textContent = cabeza;
-      p.querySelectorAll('.capitulo[data-ancla]').forEach((c) => { capituloEn[c.dataset.ancla] = i; });
+      p.querySelectorAll('.capitulo[data-ancla], .portada[data-ancla]').forEach((c) => { capituloEn[c.dataset.ancla] = i; });
     });
     paginas.forEach((p) => {
       p.querySelectorAll('.indice a[data-ir]').forEach((a) => {
         const n = capituloEn[a.dataset.ir];
-        a.querySelector('.ind-pagina').textContent = n === undefined ? '' : String(n);
+        a.querySelector('.ind-pagina').textContent = n === undefined ? '' : (n === 0 ? '—' : String(n)); // la portada no lleva folio
       });
     });
   }
@@ -390,11 +442,11 @@
       startPage: inicio,
       drawShadow: true,
       maxShadowOpacity: 0.45,
-      flippingTime: sinMovimiento.matches ? 1 : 900,
+      flippingTime: TIEMPO_GIRO,
       mobileScrollSupport: false,
-      useMouseEvents: true,
+      useMouseEvents: medida.doble, // en celular no se arrastra la hoja: solo se toca o se usan las flechas
       swipeDistance: 25,
-      showPageCorners: !sinMovimiento.matches,
+      showPageCorners: medida.doble,
       disableFlipByClick: true, // el clic lo maneja clicEnHoja (derecha avanza, izquierda retrocede)
       clickEventForward: true,
     });
@@ -406,12 +458,20 @@
   function irA(p) {
     p = normalizar(p);
     if (!libro) return;
-    if (sinMovimiento.matches) libro.turnToPage(p); else libro.flip(p);
+    if (medida.doble) libro.flip(p); else libro.turnToPage(p); // en celular el cambio es directo
     pos = p;
     actualizarBarra();
   }
-  const siguiente = () => { if (siguienteDe(pos) <= ultima()) libro.flipNext('bottom'); };
-  const anterior = () => { if (pos > 0) libro.flipPrev('bottom'); };
+  const anteriorDe = (p) => (medida.doble ? (p <= 1 ? 0 : p - 2) : p - 1);
+  // Con clic (o los botones de la barra) la hoja se anima; con el teclado el cambio es directo.
+  function pasar(destino, animar, sentido) {
+    if (animar && medida.doble) { sentido > 0 ? libro.flipNext('bottom') : libro.flipPrev('bottom'); return; }
+    libro.turnToPage(destino);
+    pos = normalizar(destino);
+    actualizarBarra();
+  }
+  const siguiente = (animar = true) => { const p = siguienteDe(pos); if (p <= ultima()) pasar(p, animar, 1); };
+  const anterior = (animar = true) => { if (pos > 0) pasar(anteriorDe(pos), animar, -1); };
   const paginaIndice = () => Math.max(0, paginas.findIndex((p) => p.matches('.pagina-indice')));
 
   function pantallaCompleta() {
@@ -423,16 +483,49 @@
     ayuda.hidden = mostrarla === undefined ? !ayuda.hidden : !mostrarla;
   }
 
+  function alternarAjustes(mostrarlo) {
+    ajustes.hidden = mostrarlo === undefined ? !ajustes.hidden : !mostrarlo;
+    visor.querySelector('[data-accion="ajustes"]').classList.toggle('activo', !ajustes.hidden);
+  }
+  function refrescarAjustes() {
+    ajustes.querySelector('#escala-valor').textContent = Math.round(escala * 100) + ' %';
+    ajustes.querySelector('#opcion-juntos').checked = juntos;
+    ajustes.querySelector('[data-ajuste="menos"]').disabled = escala <= ESCALAS[0];
+    ajustes.querySelector('[data-ajuste="mas"]').disabled = escala >= ESCALAS[ESCALAS.length - 1];
+  }
+  function aplicarAjustes() {
+    guardar('escala', escala);
+    guardar('juntos', juntos);
+    refrescarAjustes();
+    maquetar(true);
+  }
+  ajustes.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ajuste]');
+    if (!b) return;
+    const i = ESCALAS.indexOf(escala) + (b.dataset.ajuste === 'mas' ? 1 : -1);
+    escala = ESCALAS[Math.max(0, Math.min(ESCALAS.length - 1, i))];
+    aplicarAjustes();
+  });
+  ajustes.querySelector('#opcion-juntos').addEventListener('change', (e) => { juntos = e.target.checked; aplicarAjustes(); });
+  document.addEventListener('pointerdown', (e) => {
+    if (!ajustes.hidden && !e.target.closest('#ajustes, [data-accion="ajustes"]')) alternarAjustes(false);
+  });
+  refrescarAjustes();
+
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!ajustes.hidden) {
+      if (e.key === 'Escape') { alternarAjustes(false); e.preventDefault(); }
+      if (e.target.closest && e.target.closest('#ajustes')) return;
+    }
     if (!ayuda.hidden && e.key !== 'h' && e.key !== 'H' && e.key !== '?') {
       if (e.key === 'Escape') alternarAyuda(false);
       return;
     }
     switch (e.key) {
-      case 'ArrowRight': case 'ArrowDown': case 'PageDown': siguiente(); break;
-      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': anterior(); break;
-      case ' ': e.shiftKey ? anterior() : siguiente(); break;
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': siguiente(false); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': anterior(false); break;
+      case ' ': e.shiftKey ? anterior(false) : siguiente(false); break;
       case 'Home': irA(0); break;
       case 'End': irA(ultima()); break;
       case 'i': case 'I': irA(paginaIndice()); break;
@@ -447,13 +540,12 @@
     const b = e.target.closest('button');
     if (!b) return;
     const accion = b.dataset.accion;
-    if (accion === 'anterior') anterior();
-    else if (accion === 'siguiente') siguiente();
+    if (accion === 'anterior') anterior(true);
+    else if (accion === 'siguiente') siguiente(true);
     else if (accion === 'indice') irA(paginaIndice());
-    else if (accion === 'pantalla') pantallaCompleta();
-    else if (accion === 'imprimir') window.print();
+    else if (accion === 'ajustes') alternarAjustes();
     else if (accion === 'ayuda') alternarAyuda();
-    b.blur();
+    if (accion !== 'ajustes') b.blur();
   });
 
   ayuda.addEventListener('click', () => alternarAyuda(false));
@@ -473,7 +565,7 @@
     if (apoyo && Math.hypot(e.clientX - apoyo.x, e.clientY - apoyo.y) > 8) return;
     if (String(window.getSelection())) return;
     const caja = contenedor.getBoundingClientRect();
-    const izquierda = medida.doble ? e.clientX < caja.left + caja.width / 2 : e.clientX < caja.left + caja.width * 0.3;
+    const izquierda = e.clientX < caja.left + caja.width / 2;
     if (izquierda) anterior(); else siguiente();
   }
   escena.addEventListener('click', (e) => {
@@ -503,7 +595,7 @@
 
   function maquetar(conservar) {
     const nueva = medir();
-    if (medida && nueva.doble === medida.doble && nueva.w === medida.w && nueva.h === medida.h && nueva.fuente === medida.fuente) return;
+    if (medida && nueva.doble === medida.doble && nueva.w === medida.w && nueva.h === medida.h && nueva.fuente === medida.fuente && nueva.juntos === medida.juntos) return;
     const ancla = conservar ? anclaActual() : null;
     medida = nueva;
     aplicarMedida(medida);
@@ -544,7 +636,7 @@
     if (iniciado) return;
     iniciado = true;
     maquetar(false);
-    avisar(medida.doble ? 'Haz clic en la hoja derecha o izquierda, o usa ← →' : 'Desliza la hoja, o toca el borde');
+    avisar(medida.doble ? 'Haz clic en la hoja derecha o izquierda, o usa ← →' : 'Toca el lado derecho o izquierdo de la hoja, o usa las flechas');
     // Si una fuente llega tarde, las medidas del texto cambian: se vuelve a paginar.
     if (document.fonts) document.fonts.addEventListener('loadingdone', () => { medida = null; maquetar(true); });
   }

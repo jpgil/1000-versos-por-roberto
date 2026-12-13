@@ -4,7 +4,7 @@ Updated: 2026-12-13
 ---
 # Cómo escribir `content/libro.md`
 
-El libro entero sale de **un solo archivo Markdown**: `content/libro.md`. Se edita ahí, se ejecuta `node build.mjs` y el compilador regenera `index.html` (más `robots.txt` y `sitemap.xml`). No se edita `index.html` a mano.
+El libro entero sale de **un solo archivo Markdown**: `content/libro.md`. Se edita ahí, se ejecuta `node chillka-js/build.mjs` y el compilador regenera `index.html` (más `robots.txt` y `sitemap.xml`). No se edita `index.html` a mano.
 
 ## Propiedades del libro (front matter)
 
@@ -13,6 +13,7 @@ Van al inicio del archivo, entre dos líneas `---`.
 | Propiedad | Para qué sirve |
 | --- | --- |
 | `titulo`, `antetitulo`, `subtitulo`, `pie` | Textos de la portada. En el título, « por » se compone en cursiva y salta de línea. |
+| `tema` | Tema visual de `chillka-js/themes/` (por defecto, `libro-antiguo`). |
 | `idioma`, `descripcion`, `url` | Metadatos para buscadores y redes (`url` genera el `canonical` y el sitemap). |
 | `prosa` | Lista de capítulos escritos en prosa (se justifican y las líneas se unen en párrafos). |
 | `omitir` | Capítulos que no se publican (por ejemplo, el índice de trabajo del autor). |
@@ -38,11 +39,11 @@ Lo que se ignora al publicar: los callouts (`> [!success] …`, notas del autor)
 
 ## Recuento de versos
 
-`node build.mjs --revisar` muestra los versos por capítulo y cuántos faltan para 1000, con el mismo criterio del autor: se cuentan los versos y las líneas de los cuentos, no los títulos ni las aclaraciones entre paréntesis.
+`node chillka-js/build.mjs --revisar` muestra los versos por capítulo y cuántos faltan para 1000, con el mismo criterio del autor: se cuentan los versos y las líneas de los cuentos, no los títulos ni las aclaraciones entre paréntesis.
 
 ## Lectura y papel
 
 - **Laptop o pantalla ancha:** libro abierto con dos hojas; la hoja se dobla como papel al pasar: clic en la hoja derecha avanza, en la izquierda retrocede (también se arrastra desde la esquina). Teclas: → ← Inicio Fin, I índice, F pantalla completa, H ayuda.
-- **Celular:** una hoja a la vez; se desliza o se toca (derecha avanza, borde izquierdo retrocede).
+- **Celular:** una hoja a la vez, sin animación de hoja: se toca el lado derecho para avanzar y el izquierdo para retroceder, o se usan las flechas de la barra.
 - **Papel o PDF:** botón Imprimir o Cmd+P: hojas A5, un capítulo por página, folio al pie y estrofas sin cortar. `?imprimir` en la URL muestra ese texto continuo en pantalla.
 - **Buscadores y lectores de pantalla:** el HTML trae el texto completo ya escrito; solo la animación de página se carga desde un CDN. Si JavaScript falla, el libro se lee como una columna normal.

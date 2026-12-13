@@ -1,18 +1,22 @@
 /*
- * Presentación del libro «1000 versos por Roberto».
+ * chillka-js · estructura del libro (sin colores ni tipografías propias).
  * Tres contextos, un mismo marcado (lo genera build.mjs):
  *   - html.visor   → reader.js pagina el texto en hojas (doble hoja o una hoja).
  *   - sin JS       → el texto se lee como una sola columna con desplazamiento.
  *   - @media print → hojas A5 con saltos de página por capítulo (ver al final).
+ *
+ * El aspecto (colores, tipografía, adornos) vive en themes/<tema>.css, que se
+ * carga después de este archivo. Aquí solo hay valores neutros de respaldo.
  */
 
 :root {
-  --papel: #f5efe2;
-  --papel-borde: #ebe2cf;
-  --mesa: #ddd2bc;
-  --tinta: #2b241d;
-  --tinta-suave: #6b5d4c;
-  --serif: "EB Garamond", "Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --papel: #ffffff;
+  --papel-borde: #dddddd;
+  --mesa: #cccccc;
+  --tinta: #111111;
+  --tinta-suave: #555555;
+  --sombra: 0, 0, 0;                 /* r, g, b de las sombras */
+  --serif: Georgia, "Times New Roman", serif;
   --pag-w: 420px;
   --pag-h: 620px;
   --fuente: 18px;
@@ -27,9 +31,6 @@ body {
   font-family: var(--serif);
   font-size: 19px;
   line-height: 1.45;
-  font-kerning: normal;
-  font-variant-ligatures: common-ligatures;
-  -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -37,65 +38,42 @@ body {
 /* Bloques del libro (sirven igual en la hoja, en la columna y en papel) */
 
 .portada { text-align: center; }
-.portada .marco {
-  padding: 3em 2em;
-  border: 1px solid var(--tinta);
-  outline: 1px solid var(--tinta);
-  outline-offset: 0.35em;
-}
-.antetitulo, .pie {
-  margin: 0;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.18em;
-  color: var(--tinta-suave);
-}
+.portada .marco { padding: 3em 2em; }
+.antetitulo, .pie { margin: 0; }
 .ornamento { margin: 1em 0 0.3em; font-size: 1.5em; line-height: 1; }
 .titulo { margin: 0.3em 0 0; font-weight: 500; font-size: 2.5em; line-height: 1.05; }
-.titulo-por { font-style: italic; font-weight: 400; font-size: 0.6em; }
-.filete { width: 40%; margin: 1.3em auto; border-top: 1px solid var(--tinta); }
-.subtitulo { margin: 0; font-style: italic; font-size: 1.1em; }
-.autor { margin: 1.6em 0 0; font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
-.ornamento-pie { margin-top: 2em; font-size: 0.75em; letter-spacing: 0.6em; color: var(--tinta-suave); }
+.titulo-por { font-size: 0.6em; }
+.filete { width: 40%; margin: 1.3em auto; }
+.subtitulo { margin: 0; font-size: 1.1em; }
+.autor { margin: 1.6em 0 0; }
+.ornamento-pie { margin-top: 2em; font-size: 0.75em; }
 .pie { margin-top: 0.7em; font-size: 0.85em; }
 
-.indice-titulo,
-.cap-nombre,
-.pieza {
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.12em;
-  font-weight: 500;
-}
 .indice-titulo { margin: 1.5em 0 1.2em; text-align: center; font-size: 1.25em; }
 .indice ol { list-style: none; margin: 0; padding: 0; }
 .indice li { margin: 0 0 0.35em; }
 .indice a { display: flex; align-items: baseline; color: inherit; text-decoration: none; }
-.indice a:hover .ind-nombre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.ind-numero { flex: 0 0 2.2em; padding-right: 0.7em; text-align: right; color: var(--tinta-suave); }
-.ind-nombre { font-variant-caps: all-small-caps; letter-spacing: 0.06em; }
-.ind-relleno { flex: 1; margin: 0 0.4em; border-bottom: 1px dotted var(--tinta-suave); transform: translateY(-0.3em); }
-.ind-pagina { min-width: 1.6em; text-align: right; font-variant-numeric: oldstyle-nums; }
+.ind-numero { flex: 0 0 2.2em; padding-right: 0.7em; text-align: right; }
+.ind-relleno { flex: 1; margin: 0 0.4em; transform: translateY(-0.3em); }
+.ind-pagina { min-width: 1.6em; text-align: right; }
 .ind-pagina:empty, .ind-pagina:empty ~ * { display: none; }
 .indice a:has(.ind-pagina:empty) .ind-relleno { display: none; }
 
 .capitulo { margin: 2.2em 0 1.4em; text-align: center; font-weight: 400; font-size: 1em; }
 .cap-numero { display: block; font-size: 2.2em; line-height: 1; font-weight: 400; margin-bottom: 0.25em; }
 .cap-nombre { display: block; font-size: 1.3em; line-height: 1.2; }
-.capitulo::after { content: "❦"; display: block; margin-top: 0.6em; font-size: 1.1em; color: var(--tinta-suave); }
+.capitulo::after { display: block; margin-top: 0.6em; font-size: 1.1em; }
 
 .pieza { margin: 1.6em 0 0.9em; text-align: center; font-size: 1.05em; }
-.nota { margin: 0 0 1.2em; text-align: center; font-style: italic; font-size: 0.88em; color: var(--tinta-suave); }
-.nota em { font-style: normal; }
+.nota { margin: 0 0 1.2em; text-align: center; font-size: 0.88em; }
 .marca { margin: 1.3em 0 0.8em; text-align: center; }
-.marca-num { font-variant-numeric: oldstyle-nums; }
-.marca-num::before, .marca-num::after { content: " · "; color: var(--tinta-suave); }
-.marca-nota { display: block; font-size: 0.88em; color: var(--tinta-suave); }
+.marca-nota { display: block; font-size: 0.88em; }
 
 .estrofa { margin: 0 0 1em; }
 .estrofa[data-tipo="verso"] { padding-left: 9%; }
 .estrofa[data-tipo="prosa"] { margin: 0.8em 0; text-align: center; }
 .verso { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 .estrofa[data-tipo="prosa"] .verso { padding-left: 0; text-indent: 0; }
-.verso.etiqueta { color: var(--tinta-suave); }
 
 .parrafo {
   margin: 0;
@@ -107,7 +85,7 @@ body {
 .parrafo.primero, .parrafo.continua { text-indent: 0; }
 .parrafo.cortado { text-align-last: justify; }
 
-.colofon { margin: 2em 0; text-align: center; font-size: 1.4em; color: var(--tinta-suave); }
+.colofon { margin: 2em 0; text-align: center; font-size: 1.4em; }
 hr.salto { display: none; }
 
 /* ------------------------------------------------------------------ */
@@ -119,7 +97,7 @@ html:not(.visor) .portada .marco { width: min(30em, 100%); }
 html:not(.visor) .capitulo { margin-top: 3.5em; }
 
 html.vista-impresion body { background: var(--mesa); }
-html.vista-impresion #texto { max-width: 148mm; background: var(--papel); box-shadow: 0 2px 18px rgba(43, 36, 29, 0.25); margin: 2em auto; padding: 16mm 15mm; font-size: 11pt; }
+html.vista-impresion #texto { max-width: 148mm; background: var(--papel); box-shadow: 0 2px 18px rgba(var(--sombra), 0.25); margin: 2em auto; padding: 16mm 15mm; font-size: 11pt; }
 html.vista-impresion .capitulo { border-top: 1px dashed var(--tinta-suave); padding-top: 2em; }
 html.vista-impresion #texto::before {
   content: "Vista previa de impresión · los saltos de página se aplican al imprimir (Cmd+P / Ctrl+P)";
@@ -130,7 +108,7 @@ html.vista-impresion #texto::before {
 /* Visor paginado (reader.js) */
 
 html.visor, html.visor body { height: 100%; overflow: hidden; }
-html.visor body { background: radial-gradient(ellipse at 50% 40%, #e7dec9 0%, var(--mesa) 75%); touch-action: manipulation; }
+html.visor body { background: var(--mesa); touch-action: manipulation; }
 /* El texto completo permanece en el DOM (SEO, lectores de pantalla, imprimir): solo se oculta a la vista. */
 html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -138,7 +116,7 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 #escena { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
 #libro { width: var(--pag-w); height: var(--pag-h); }
 #visor.doble #libro { width: calc(var(--pag-w) * 2); }
-#libro .page { background: var(--papel); overflow: hidden; box-shadow: 0 10px 30px rgba(43, 36, 29, 0.28); }
+#libro .page { background: var(--papel); overflow: hidden; box-shadow: 0 10px 30px rgba(var(--sombra), 0.28); }
 
 .pagina {
   position: relative;
@@ -156,8 +134,8 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 /* Sombra del lomo sobre cada hoja */
 #visor.doble .pagina.impar::after,
 #visor.doble .pagina.par::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; pointer-events: none; }
-#visor.doble .pagina.impar::after { right: 0; background: linear-gradient(to left, rgba(43, 36, 29, 0.11), transparent); }
-#visor.doble .pagina.par::after { left: 0; background: linear-gradient(to right, rgba(43, 36, 29, 0.11), transparent); }
+#visor.doble .pagina.impar::after { right: 0; background: linear-gradient(to left, rgba(var(--sombra), 0.11), transparent); }
+#visor.doble .pagina.par::after { left: 0; background: linear-gradient(to right, rgba(var(--sombra), 0.11), transparent); }
 #visor.doble .pagina.blanca::after, #visor.doble .pagina-portada::after { display: none; }
 #visor.simple .pagina { padding: 4% 7% 3%; }
 
@@ -166,13 +144,11 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
   text-align: center;
   font-size: 0.78em;
   color: var(--tinta-suave);
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.12em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.folio { font-variant-caps: normal; letter-spacing: 0; font-variant-numeric: oldstyle-nums; font-size: 0.85em; }
+.folio { font-size: 0.85em; }
 #visor.doble .impar .folio { text-align: left; }
 #visor.doble .par .folio { text-align: right; }
 
@@ -205,22 +181,27 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
   border-radius: 4px;
   padding: 0.35em 0.6em;
   cursor: pointer;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
 }
-#barra button:hover, #barra button:focus-visible { color: var(--tinta); background: rgba(43, 36, 29, 0.07); outline: none; }
-#barra button[data-accion="anterior"], #barra button[data-accion="siguiente"] { font-size: 1.5em; line-height: 1; padding: 0.1em 0.5em 0.2em; font-variant-caps: normal; }
+#barra button:hover, #barra button:focus-visible { color: var(--tinta); background: rgba(var(--sombra), 0.07); outline: none; }
+#barra button[data-accion="anterior"], #barra button[data-accion="siguiente"] { font-size: 1.5em; line-height: 1; padding: 0.1em 0.5em 0.2em; }
 #barra button:disabled { opacity: 0.3; cursor: default; background: none; }
-#indicador { min-width: 7.5em; text-align: center; font-variant-numeric: oldstyle-nums; }
+#indicador { min-width: 7.5em; text-align: center; }
 #barra .sep { width: 1px; height: 1.2em; margin: 0 0.4em; background: var(--papel-borde); }
-#visor.doble #barra .sep { background: rgba(107, 93, 76, 0.3); }
+#visor.doble #barra .sep { background: rgba(var(--sombra), 0.2); }
 @media (max-width: 480px) {
   #barra { gap: 0; font-size: 15px; }
   #barra .texto-largo { display: none; }
   #indicador { min-width: 5.5em; }
 }
 
-/* Ayuda y aviso */
+/* Botón Aa y ayuda */
+#barra button.aa { font-size: 1.2em; line-height: 1; padding: 0.2em 0.55em; }
+#barra button.aa .aa-g { font-size: 1.3em; font-weight: 500; }
+#barra button.aa .aa-p { font-size: 0.95em; }
+#barra button.ayuda-b { font-size: 1.45em; line-height: 1; padding: 0.1em 0.5em; }
+#barra button.activo { color: var(--tinta); background: rgba(var(--sombra), 0.09); }
+
+/* Ventanas: ayuda, ajustes y aviso */
 #ayuda {
   position: fixed;
   inset: 0;
@@ -228,24 +209,38 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(43, 36, 29, 0.35);
+  background: rgba(var(--sombra), 0.35);
 }
 #ayuda[hidden] { display: none; }
-#ayuda .caja {
-  max-width: min(30em, 92vw);
-  padding: 1.5em 1.8em;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  outline: 1px solid var(--tinta);
-  outline-offset: 4px;
-  font-size: 17px;
-}
-#ayuda h2 { margin: 0 0 0.6em; text-align: center; font-weight: 500; font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+#ayuda .caja { max-width: min(30em, 92vw); padding: 1.5em 1.8em; background: var(--papel); font-size: 17px; }
+#ayuda h2 { margin: 0 0 0.6em; text-align: center; font-weight: 500; }
 #ayuda dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3em 1em; margin: 0; }
 #ayuda dt { text-align: right; color: var(--tinta-suave); }
 #ayuda dd { margin: 0; }
-#ayuda kbd { font: inherit; padding: 0 0.3em; border: 1px solid var(--papel-borde); border-radius: 3px; background: #fbf8f1; }
+#ayuda kbd { font: inherit; padding: 0 0.3em; border: 1px solid var(--papel-borde); border-radius: 3px; }
 #ayuda p { margin: 1em 0 0; text-align: center; font-size: 0.9em; color: var(--tinta-suave); }
+
+#ajustes {
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+  min-width: 15em;
+  padding: 0.9em 1.1em;
+  background: var(--papel);
+  box-shadow: 0 8px 24px rgba(var(--sombra), 0.25);
+  font-size: 16px;
+}
+#ajustes[hidden] { display: none; }
+#ajustes .fila { display: flex; align-items: center; gap: 0.6em; margin: 0.15em 0; cursor: default; }
+#ajustes .fila > span:first-child { flex: 1; color: var(--tinta-suave); }
+#ajustes button { font: inherit; color: var(--tinta); background: none; border: 1px solid var(--tinta-suave); border-radius: 4px; padding: 0.15em 0.6em; cursor: pointer; }
+#ajustes button:hover:not(:disabled), #ajustes button:focus-visible { background: rgba(var(--sombra), 0.08); outline: none; }
+#ajustes button:disabled { opacity: 0.35; cursor: default; }
+#ajustes output { min-width: 3.2em; text-align: center; }
+#ajustes label.fila { margin-top: 0.7em; padding-top: 0.7em; border-top: 1px solid var(--papel-borde); cursor: pointer; }
+#ajustes input { accent-color: var(--tinta); }
 
 #aviso {
   position: fixed;
@@ -254,7 +249,7 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
   transform: translateX(-50%);
   padding: 0.4em 1em;
   border-radius: 99px;
-  background: rgba(43, 36, 29, 0.82);
+  background: rgba(var(--sombra), 0.82);
   color: var(--papel);
   font-size: 15px;
   white-space: nowrap;
@@ -271,18 +266,24 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 /* ------------------------------------------------------------------ */
 /* Impresión: A5, un capítulo por página, sin cortar estrofas */
 
-@page {
-  size: A5;
-  margin: 16mm 15mm 18mm;
-  @bottom-center { content: counter(page); font-family: "EB Garamond", Georgia, serif; font-size: 9pt; color: #6b5d4c; }
-}
+@page { size: A5; margin: 16mm 15mm 18mm; }
 @page :first { @bottom-center { content: none; } }
 
 @media print {
   html.visor, html.visor body { height: auto; overflow: visible; }
   html, body, html.visor body, html.vista-impresion body { background: #fff; }
-  #visor, #ayuda, #aviso, #medidor, #sonda { display: none !important; }
-  html.visor #texto, #texto { display: block !important; max-width: none; margin: 0; padding: 0; box-shadow: none; background: none; font-size: 11pt; }
+  #visor, #ayuda, #ajustes, #aviso, #medidor, #sonda { display: none !important; }
+  /* En el visor el texto está oculto con un recuadro de 1 px: al imprimir se muestra completo. */
+  html.visor #texto, #texto {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    clip-path: none !important;
+    white-space: normal !important;
+    max-width: none; margin: 0; padding: 0; box-shadow: none; background: none; font-size: 11pt;
+  }
   html.vista-impresion #texto::before { display: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 

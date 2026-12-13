@@ -2,8 +2,10 @@
 /*
  * Compilador del libro: content/libro.md  →  index.html
  *
- * Uso:   node build.mjs            (compila y muestra el recuento de versos)
- *        node build.mjs --revisar  (solo muestra el recuento, no escribe)
+ * Uso (desde la carpeta del libro):
+ *        node chillka-js/build.mjs             compila y muestra el recuento de versos
+ *        node chillka-js/build.mjs --revisar   solo muestra el recuento, no escribe
+ *        node chillka-js/build.mjs ruta/libro  compila otra carpeta de libro
  *
  * Sin dependencias. Las reglas de escritura del manuscrito están en
  * content/instrucciones.md; aquí solo se transforman en HTML.
@@ -13,10 +15,11 @@
  * al imprimir, book.css usa el mismo flujo con saltos de página de papel.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
 
-const raiz = dirname(fileURLToPath(import.meta.url));
+// La carpeta del libro es el primer argumento (por defecto, la carpeta actual).
+const argumentos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const raiz = resolve(argumentos[0] || process.cwd());
 const FUENTE = join(raiz, 'content', 'libro.md');
 const SALIDA = join(raiz, 'index.html');
 const META = 1000;
@@ -200,7 +203,8 @@ function pagina({ props, indice, cuerpoHtml }) {
   const titulo = props.titulo || 'Libro';
   const tituloHtml = escapar(titulo).replace(/\s+por\s+/, '<br><span class="titulo-por">por</span> ');
   const descripcion = [props.subtitulo, props.antetitulo].filter(Boolean).join('. ');
-  const filasIndice = indice.map((c) =>
+  const filaPortada = `<li><a href="#portada" data-ir="portada"><span class="ind-numero"></span><span class="ind-nombre">Portada</span><span class="ind-relleno"></span><span class="ind-pagina"></span></a></li>`;
+  const filasIndice = filaPortada + '\n' + indice.map((c) =>
     `<li><a href="#${c.id}" data-ir="${c.id}"><span class="ind-numero">${c.numero}</span>` +
     `<span class="ind-nombre">${enLinea(c.nombre)}</span><span class="ind-relleno"></span><span class="ind-pagina"></span></a></li>`).join('\n');
 
@@ -222,8 +226,8 @@ ${props.url ? `<link rel="canonical" href="${t('url')}">\n<meta property="og:url
 <meta name="theme-color" content="#f5efe2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="chillka-js/book.css">
+<link rel="stylesheet" href="chillka-js/themes/${escapar(props.tema || 'libro-antiguo')}.css">
 <script>document.documentElement.classList.add('visor');</script>
 </head>
 <body>
@@ -254,7 +258,7 @@ ${cuerpoHtml}
 <p class="colofon">❦</p>
 </article>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
-<script src="reader.js"></script>
+<script src="chillka-js/reader.js"></script>
 </body>
 </html>
 `;
