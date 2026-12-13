@@ -130,7 +130,7 @@ html.vista-impresion #texto::before {
 /* Visor paginado (reader.js) */
 
 html.visor, html.visor body { height: 100%; overflow: hidden; }
-html.visor body { background: radial-gradient(ellipse at 50% 40%, #e7dec9 0%, var(--mesa) 75%); touch-action: pan-y pinch-zoom; }
+html.visor body { background: radial-gradient(ellipse at 50% 40%, #e7dec9 0%, var(--mesa) 75%); touch-action: manipulation; }
 /* El texto completo permanece en el DOM (SEO, lectores de pantalla, imprimir): solo se oculta a la vista. */
 html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

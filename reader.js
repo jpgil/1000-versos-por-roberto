@@ -22,8 +22,8 @@
  *
  * Teclas: → Espacio AvPág siguiente · ← Mayús+Espacio RePág anterior · Inicio / Fin ·
  *         I índice · F pantalla completa · H o ? ayuda · Esc cierra la ayuda.
- * Ratón: clic en la hoja derecha avanza, en la izquierda retrocede.
- * Táctil: deslizar a la izquierda o a la derecha; tocar el borde izquierdo retrocede.
+ * Ratón: clic en la hoja derecha avanza, en la izquierda retrocede; también se arrastra.
+ * Táctil: deslizar a izquierda o derecha, o tocar (el borde izquierdo retrocede).
  *
  * Dirección: #pag=N abre la página N; #cap-N abre el capítulo N.
  * Impresión: Cmd+P (Ctrl+P) o el botón Imprimir usan el texto continuo con
@@ -79,12 +79,13 @@
   ayuda.hidden = true;
   ayuda.innerHTML =
     '<div class="caja" role="dialog" aria-label="Cómo leer este libro"><h2>Cómo leer</h2><dl>' +
-    '<dt><kbd>→</kbd> <kbd>Espacio</kbd></dt><dd>Página siguiente (o clic en la hoja derecha)</dd>' +
-    '<dt><kbd>←</kbd></dt><dd>Página anterior (o clic en la hoja izquierda)</dd>' +
+    '<dt><kbd>→</kbd> <kbd>Espacio</kbd></dt><dd>Página siguiente</dd>' +
+    '<dt><kbd>←</kbd></dt><dd>Página anterior</dd>' +
     '<dt><kbd>Inicio</kbd> <kbd>Fin</kbd></dt><dd>Portada · última página</dd>' +
     '<dt><kbd>I</kbd></dt><dd>Índice</dd>' +
     '<dt><kbd>F</kbd></dt><dd>Pantalla completa</dd>' +
-    '<dt>Celular</dt><dd>Desliza la hoja, o toca el borde derecho o izquierdo</dd>' +
+    '<dt>Clic</dt><dd>En la hoja derecha pasa la página; en la izquierda retrocede</dd>' +
+    '<dt>Celular</dt><dd>Desliza la hoja, o toca: a la derecha avanza, al borde izquierdo retrocede</dd>' +
     '<dt>Papel</dt><dd>Botón Imprimir o <kbd>Cmd</kbd>+<kbd>P</kbd>: hojas A5, un capítulo por página</dd>' +
     '</dl><p>Toca en cualquier parte para cerrar</p></div>';
   const aviso = document.createElement('div');
@@ -394,7 +395,7 @@
       useMouseEvents: true,
       swipeDistance: 25,
       showPageCorners: !sinMovimiento.matches,
-      disableFlipByClick: false,
+      disableFlipByClick: true, // el clic lo maneja clicEnHoja (derecha avanza, izquierda retrocede)
       clickEventForward: true,
     });
     libro.loadFromHTML(elementos);
@@ -463,9 +464,21 @@
       if (e.target.closest && e.target.closest('a[data-ir]')) e.stopPropagation();
     }, true);
   });
+  // Un clic: lado derecho pasa la hoja, lado izquierdo la devuelve (con la animación de la biblioteca).
+  // Un arrastre (para doblar la hoja a mano) no cuenta como clic.
+  let apoyo = null;
+  escena.addEventListener('pointerdown', (e) => { apoyo = { x: e.clientX, y: e.clientY }; });
+  function clicEnHoja(e) {
+    if (e.target.closest('a')) return;
+    if (apoyo && Math.hypot(e.clientX - apoyo.x, e.clientY - apoyo.y) > 8) return;
+    if (String(window.getSelection())) return;
+    const caja = contenedor.getBoundingClientRect();
+    const izquierda = medida.doble ? e.clientX < caja.left + caja.width / 2 : e.clientX < caja.left + caja.width * 0.3;
+    if (izquierda) anterior(); else siguiente();
+  }
   escena.addEventListener('click', (e) => {
     const enlace = e.target.closest('a[data-ir]');
-    if (!enlace) return;
+    if (!enlace) { clicEnHoja(e); return; }
     e.preventDefault();
     const n = capituloEn[enlace.dataset.ir];
     if (n !== undefined) irA(n);
@@ -531,7 +544,7 @@
     if (iniciado) return;
     iniciado = true;
     maquetar(false);
-    avisar(medida.doble ? 'Usa ← → o haz clic en las hojas para pasar las páginas' : 'Desliza la hoja para pasar las páginas');
+    avisar(medida.doble ? 'Haz clic en la hoja derecha o izquierda, o usa ← →' : 'Desliza la hoja, o toca el borde');
     // Si una fuente llega tarde, las medidas del texto cambian: se vuelve a paginar.
     if (document.fonts) document.fonts.addEventListener('loadingdone', () => { medida = null; maquetar(true); });
   }

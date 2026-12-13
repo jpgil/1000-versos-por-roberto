@@ -42,7 +42,7 @@ Lo que se ignora al publicar: los callouts (`> [!success] …`, notas del autor)
 
 ## Lectura y papel
 
-- **Laptop o pantalla ancha:** libro abierto con dos hojas; la hoja se dobla como papel al pasar (se puede arrastrar desde la esquina). Teclas: → ← Inicio Fin, I índice, F pantalla completa, H ayuda.
-- **Celular:** una hoja a la vez; se desliza o se toca el borde.
+- **Laptop o pantalla ancha:** libro abierto con dos hojas; la hoja se dobla como papel al pasar: clic en la hoja derecha avanza, en la izquierda retrocede (también se arrastra desde la esquina). Teclas: → ← Inicio Fin, I índice, F pantalla completa, H ayuda.
+- **Celular:** una hoja a la vez; se desliza o se toca (derecha avanza, borde izquierdo retrocede).
 - **Papel o PDF:** botón Imprimir o Cmd+P: hojas A5, un capítulo por página, folio al pie y estrofas sin cortar. `?imprimir` en la URL muestra ese texto continuo en pantalla.
 - **Buscadores y lectores de pantalla:** el HTML trae el texto completo ya escrito; solo la animación de página se carga desde un CDN. Si JavaScript falla, el libro se lee como una columna normal.
