@@ -137,7 +137,9 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 #visor.doble .pagina.impar::after { right: 0; background: linear-gradient(to left, rgba(var(--sombra), 0.11), transparent); }
 #visor.doble .pagina.par::after { left: 0; background: linear-gradient(to right, rgba(var(--sombra), 0.11), transparent); }
 #visor.doble .pagina.blanca::after, #visor.doble .pagina-portada::after { display: none; }
-#visor.simple .pagina { padding: 4% 7% 3%; }
+/* Celular (estilo lector electrónico): sin título de cabecera ni número de página en la hoja */
+#visor.simple .pagina, #medidor.simple .pagina { grid-template-rows: 1fr; padding: 6% 7% 5%; }
+#visor.simple .cabeza, #visor.simple .folio, #medidor.simple .cabeza, #medidor.simple .folio { display: none; }
 
 .cabeza, .folio {
   align-self: center;
@@ -264,15 +266,21 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
 #sonda { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
 
 /* ------------------------------------------------------------------ */
-/* Impresión: A5, un capítulo por página, sin cortar estrofas */
+/* Impresión: A5 vertical, fondo blanco, márgenes de libro (más ancho junto al lomo), */
+/* un capítulo por página nueva, estrofas sin cortar y número de página al pie.        */
 
-@page { size: A5; margin: 16mm 15mm 18mm; }
-@page :first { @bottom-center { content: none; } }
+@page { size: A5; margin: 18mm 16mm 20mm 21mm; }
+@page :left { margin-left: 16mm; margin-right: 21mm; }   /* hojas pares: el lomo queda a la derecha */
+@page :right { margin-left: 21mm; margin-right: 16mm; }  /* hojas impares: el lomo queda a la izquierda */
+@page :first { @bottom-center { content: ""; } }          /* la portada no lleva número */
 
 @media print {
   html.visor, html.visor body { height: auto; overflow: visible; }
-  html, body, html.visor body, html.vista-impresion body { background: #fff; }
+  html, body, html.visor body, html.vista-impresion body { background: #fff !important; }
+  :root { --papel: #fff; }
   #visor, #ayuda, #ajustes, #aviso, #medidor, #sonda { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
   /* En el visor el texto está oculto con un recuadro de 1 px: al imprimir se muestra completo. */
   html.visor #texto, #texto {
     display: block !important;
@@ -282,18 +290,35 @@ html.visor #texto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; o
     overflow: visible !important;
     clip-path: none !important;
     white-space: normal !important;
-    max-width: none; margin: 0; padding: 0; box-shadow: none; background: none; font-size: 11pt;
+    max-width: none; margin: 0; padding: 0; box-shadow: none; background: none;
+    font-size: 10.5pt;
+    line-height: 1.42;
+    orphans: 3; widows: 3;
   }
   html.vista-impresion #texto::before { display: none; }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  .portada { height: 172mm; display: flex; align-items: stretch; break-after: page; }
-  .portada .marco { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  /* Portada: una hoja completa, el marco centrado */
+  .portada { height: 166mm; display: flex; align-items: stretch; break-after: page; }
+  .portada .marco { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 8mm; }
+  .titulo { font-size: 34pt; }
+
+  /* Índice: solo capítulos (los números de página del visor no valen en papel) */
   .indice { break-after: page; }
-  .capitulo { break-before: page; margin-top: 18mm; border: 0; padding-top: 0; }
-  hr.salto { display: block; break-after: page; border: 0; margin: 0; }
-  .capitulo, .pieza, .nota, .marca, .verso.etiqueta { break-after: avoid; }
-  .estrofa { break-inside: avoid; }
-  .parrafo { orphans: 3; widows: 3; }
+  .indice-titulo { margin: 14mm 0 10mm; font-size: 14pt; }
+  .indice li { margin-bottom: 3.2mm; }
+  .ind-pagina, .ind-relleno { display: none !important; }
   .indice a { color: inherit; }
+  .indice a { justify-content: center; }
+  .ind-numero { flex: 0 0 auto; min-width: 10mm; }
+
+  /* Capítulos: página nueva y un aire arriba */
+  .capitulo { break-before: page; margin: 24mm 0 11mm; border: 0; padding-top: 0; }
+  hr.salto { display: block; break-after: page; border: 0; margin: 0; height: 0; }
+
+  /* Texto: estrofas enteras, títulos y notas pegados a lo que sigue */
+  .capitulo, .pieza, .nota, .marca, .verso.etiqueta { break-after: avoid; }
+  .estrofa { break-inside: avoid; margin-bottom: 0.9em; }
+  .estrofa[data-tipo="verso"] { padding-left: 6mm; }
+  .parrafo { orphans: 3; widows: 3; }
+  .colofon { break-before: avoid; }
 }

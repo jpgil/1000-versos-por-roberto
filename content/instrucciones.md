@@ -45,5 +45,5 @@ Lo que se ignora al publicar: los callouts (`> [!success] …`, notas del autor)
 
 - **Laptop o pantalla ancha:** libro abierto con dos hojas; la hoja se dobla como papel al pasar: clic en la hoja derecha avanza, en la izquierda retrocede (también se arrastra desde la esquina). Teclas: → ← Inicio Fin, I índice, F pantalla completa, H ayuda.
 - **Celular:** una hoja a la vez, sin animación de hoja: se toca el lado derecho para avanzar y el izquierdo para retroceder, o se usan las flechas de la barra.
-- **Papel o PDF:** botón Imprimir o Cmd+P: hojas A5, un capítulo por página, folio al pie y estrofas sin cortar. `?imprimir` en la URL muestra ese texto continuo en pantalla.
+- **Papel o PDF:** Cmd+P (el botón de imprimir ya no está). Hojas A5 verticales, fondo blanco, márgenes de libro (más ancho junto al lomo), portada sin número, un capítulo por página nueva, estrofas sin cortar y número de página al pie. El índice impreso lista solo los capítulos, sin números de página. En Chrome, desactiva «Encabezados y pies de página» y deja el tamaño en A5. `?imprimir` en la URL muestra ese texto continuo en pantalla.
 - **Buscadores y lectores de pantalla:** el HTML trae el texto completo ya escrito; solo la animación de página se carga desde un CDN. Si JavaScript falla, el libro se lee como una columna normal.

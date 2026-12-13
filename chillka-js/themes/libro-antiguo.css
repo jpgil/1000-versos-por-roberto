@@ -65,5 +65,10 @@ html.visor body { background: radial-gradient(ellipse at 50% 40%, #e7dec9 0%, va
 #ajustes { border: 1px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: 3px; }
 #ajustes output { font-variant-numeric: oldstyle-nums; }
 
-/* Impresión */
-@page { @bottom-center { content: counter(page); font-family: "EB Garamond", Georgia, serif; font-size: 9pt; color: #6b5d4c; } }
+/* Impresión: número de página al pie, discreto y centrado */
+@page { @bottom-center { content: counter(page); font-family: "EB Garamond", Georgia, serif; font-size: 9.5pt; color: #6b5d4c; } }
+@page :first { @bottom-center { content: ""; } }
+@media print {
+  body { color: #1d1812; }
+  .portada .marco { outline: none; border: 1.1mm double #1d1812; }
+}

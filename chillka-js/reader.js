@@ -159,6 +159,7 @@
     raiz.style.setProperty('--fuente', m.fuente + 'px');
     visor.classList.toggle('doble', m.doble);
     visor.classList.toggle('simple', !m.doble);
+    medidor.classList.toggle('simple', !m.doble);
   }
 
   // ---------------------------------------------------------------- paginación
