@@ -26,7 +26,7 @@ function zip(entradas) {
   let desplazamiento = 0;
   for (const e of entradas) {
     const nombre = Buffer.from(e.nombre, 'utf8');
-    const datos = Buffer.from(e.datos, 'utf8');
+    const datos = Buffer.isBuffer(e.datos) ? e.datos : Buffer.from(e.datos, 'utf8');
     const comprimir = e.comprimir !== false;
     const cuerpo = comprimir ? deflateRawSync(datos) : datos;
     const metodo = comprimir ? 8 : 0;
@@ -120,6 +120,8 @@ section.descargas { text-align: center; margin-top: 30%; }
 .descargas-titulo { letter-spacing: 0.12em; font-size: 1em; text-transform: uppercase; }
 .descargas ul { list-style: none; padding: 0; margin: 1.4em 0 2.4em; }
 .descargas li { margin: 0.6em 0; }
+.qr { width: 9em; height: 9em; margin: 0 auto; }
+.qr-leyenda { font-size: 0.8em; font-style: italic; margin: 0.2em 0 2em; }
 .licencia { font-size: 0.8em; margin: 0 0 1.4em; }
 .generado { font-size: 0.85em; font-style: italic; }
 `;
@@ -130,7 +132,7 @@ section.descargas { text-align: center; margin-top: 30%; }
  * resultado: { props, indice, cuerpoHtml, descargas }   (lo que compila build.mjs)
  * opciones:  { nombre, url }  (url = dirección pública del libro, con «/» final; puede faltar)
  */
-export function crearEpub(resultado, { nombre, url }) {
+export function crearEpub(resultado, { nombre, url, qrPng = null }) {
   const { props, indice, cuerpoHtml, descargas } = resultado;
   const idioma = props.idioma || 'es';
   const titulo = props.titulo || 'Libro';
@@ -161,19 +163,21 @@ ${props.autor ? `<p class="autor">${esc(props.autor)}</p>` : ''}
     : '';
   const paginaDescargas = `<section class="descargas">
 ${enlaces.length ? `<h2 class="descargas-titulo">Descargar este libro</h2>\n<ul>\n${enlaces.map((e) => `<li><a href="${esc(e.href)}">${esc(e.etiqueta)}</a></li>`).join('\n')}\n</ul>` : ''}
-${licencia}<p class="generado">Generado con chillka-js</p>
+${qrPng ? '<p><img class="qr" src="qr.png" alt="Código QR con la dirección del libro"/></p>\n<p class="qr-leyenda">Escanea para abrir el libro</p>\n' : ''}${licencia}<p class="generado">Generado con chillka</p>
 </section>`;
 
   const nav = `<nav epub:type="toc" id="toc">
 <h1>Índice</h1>
 <ol>
 ${capitulos.map((c) => `<li><a href="${c.archivo}">${esc(c.numero ? `${c.numero} · ${c.nombre.replace(/\*+/g, '')}` : c.nombre.replace(/\*+/g, ''))}</a></li>`).join('\n')}
+<li><a href="descargas.xhtml">${(descargas || []).length || qrPng ? 'Descargas' : 'Licencia'}</a></li>
 </ol>
 </nav>`;
 
   const hash = createHash('sha1').update(`${titulo}|${url || ''}`).digest('hex');
   const uuid = `${hash.slice(0, 8)}-${hash.slice(8, 12)}-${hash.slice(12, 16)}-${hash.slice(16, 20)}-${hash.slice(20, 32)}`;
-  const modificado = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  // Fecha fija (propiedad «fecha» del libro): así el build es reproducible y el hook no genera diferencias vacías.
+  const modificado = `${/^\d{4}-\d{2}-\d{2}$/.test(props.fecha || '') ? props.fecha : '2000-01-01'}T00:00:00Z`;
 
   const opf = `<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="${idioma}">
@@ -189,6 +193,7 @@ ${props.autor ? `<dc:creator>${esc(props.autor)}</dc:creator>\n` : ''}${props.de
 <item id="portada" href="portada.xhtml" media-type="application/xhtml+xml"/>
 ${capitulos.map((c) => `<item id="${c.id}" href="${c.archivo}" media-type="application/xhtml+xml"/>`).join('\n')}
 <item id="descargas" href="descargas.xhtml" media-type="application/xhtml+xml"/>
+${qrPng ? '<item id="qr" href="qr.png" media-type="image/png"/>\n' : ''}
 </manifest>
 <spine>
 <itemref idref="portada"/>
@@ -211,6 +216,7 @@ ${capitulos.map((c) => `<itemref idref="${c.id}"/>`).join('\n')}
     { nombre: 'OEBPS/portada.xhtml', datos: documento(titulo, portada, idioma) },
     ...capitulos.map((c) => ({ nombre: `OEBPS/${c.archivo}`, datos: documento(c.nombre.replace(/\*+/g, ''), c.html, idioma) })),
     { nombre: 'OEBPS/descargas.xhtml', datos: documento('Descargas', paginaDescargas, idioma) },
+    ...(qrPng ? [{ nombre: 'OEBPS/qr.png', datos: qrPng, comprimir: false }] : []),
   ];
   return zip(entradas);
 }

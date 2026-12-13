@@ -2,11 +2,11 @@
 """Genera el PDF A5 del libro, sin navegador, a partir del HTML compilado por build.mjs.
 
 Uso (desde la carpeta del libro):
-    uv run chillka-js/pdf.py                      lee docs/index.html y escribe docs/<titulo>.pdf
-    uv run chillka-js/pdf.py --entrada X --salida Y.pdf
+    uv run chillka/pdf.py                      lee docs/index.html y escribe docs/<titulo>.pdf
+    uv run chillka/pdf.py --entrada X --salida Y.pdf
 
 El HTML compilado es la única fuente de verdad: este script no vuelve a interpretar el Markdown.
-Tipografía: busca EB Garamond en chillka-js/fonts/; si no está, usa Georgia del sistema.
+Tipografía: busca EB Garamond en chillka/fonts/; si no está, usa Georgia del sistema.
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import argparse
 import re
 import sys
 import unicodedata
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -26,6 +27,7 @@ except Exception:  # pyphen es opcional: sin él, el texto justificado no separa
     _SILABAS = None
 
 AQUI = Path(__file__).resolve().parent
+FECHA_DOC = datetime(2000, 1, 1, tzinfo=timezone.utc)   # fecha fija del PDF: el build es reproducible
 
 # --- Diseño (mm y pt) --------------------------------------------------------------------------
 PAGINA = (148.0, 210.0)   # A5, en mm
@@ -39,7 +41,7 @@ SANGRIA_VERSO = 6.0
 ESPACIO_ESTROFA = 0.9      # en líneas
 
 CLASES = ("antetitulo", "titulo", "subtitulo", "pie", "capitulo", "pieza", "nota", "marca",
-          "parrafo", "colofon", "estrofa", "descargas-titulo", "generado", "licencia")
+          "parrafo", "colofon", "estrofa", "descargas-titulo", "generado", "licencia", "qr-leyenda")
 CAMPOS = ("cap-numero", "cap-nombre", "marca-num", "marca-nota")
 
 # --- Lectura del HTML --------------------------------------------------------------------------
@@ -59,6 +61,7 @@ class Lector(HTMLParser):
         self._campo: str | None = None
         self._verso: dict | None = None
         self._li: dict | None = None
+        self.carpeta: Path = Path(".")
 
     def _escribir(self, s: str) -> None:
         if self._verso is not None:
@@ -91,6 +94,9 @@ class Lector(HTMLParser):
             return
         if tag == "section" and "descargas" in c:
             self._desc = True
+            return
+        if self._desc and tag == "img" and "qr" in c:
+            self.bloques.append({"t": "qr", "src": a.get("src", ""), "portada": False})
             return
         if self._desc and tag == "a" and self._b is None:
             self._b = {"t": "enlace", "campos": {}, "href": a.get("href", ""), "portada": False}
@@ -187,7 +193,7 @@ def localizar_fuentes() -> tuple[str, dict[str, str]]:
         rutas = {e: str(carpeta / f) for e, f in archivos.items()}
         if all(Path(r).exists() for r in rutas.values()):
             return nombre, rutas
-    sys.exit("No encuentro ninguna tipografía TrueType. Copia EBGaramond[wght].ttf y EBGaramond-Italic[wght].ttf en chillka-js/fonts/.")
+    sys.exit("No encuentro ninguna tipografía TrueType. Copia EBGaramond[wght].ttf y EBGaramond-Italic[wght].ttf en chillka/fonts/.")
 
 
 def silabear(texto: str) -> str:
@@ -217,7 +223,8 @@ class Libro(FPDF):
         self.set_auto_page_break(False)
         self.set_title(meta.get("titulo", "Libro"))
         self.set_lang(meta.get("idioma", "es"))
-        self.set_creator("chillka-js")
+        self.set_creator("chillka")
+        self.set_creation_date(FECHA_DOC)
         self.set_text_color(*TINTA)
         self.lh = CUERPO_PT * 0.3528 * INTERLINEADO   # altura de línea, en mm
 
@@ -443,7 +450,8 @@ def dibujar_colofon(pdf: Libro) -> None:
     pdf.ornamento(pdf.get_y() + 2)
 
 
-def dibujar_descargas_titulo(pdf: Libro, b: dict) -> None:
+def dibujar_descargas_titulo(pdf: Libro, b: dict, paginas: dict[str, int]) -> None:
+    paginas["descargas"] = pdf.page_no()
     pdf.set_y(MARGEN_SUPERIOR + 42)
     pdf.set_font(pdf.F, "", 11.5)
     pdf.set_char_spacing(2.2)
@@ -466,8 +474,29 @@ def dibujar_enlace(pdf: Libro, b: dict, base: str) -> None:
     pdf.ln(5)
 
 
+def dibujar_qr(pdf: Libro, b: dict, carpeta: Path) -> None:
+    lado = 32.0
+    ruta = carpeta / b["src"]
+    png = ruta.with_suffix(".png")      # en el PDF se usa el PNG: más fiable que incrustar el SVG
+    if png.exists():
+        ruta = png
+    if not ruta.exists():
+        return
+    pdf.set_y(pdf.get_y() + 2)
+    x = pdf.l_margin + (pdf.util - lado) / 2
+    pdf.image(str(ruta), x=x, y=pdf.get_y(), w=lado, h=lado)
+    pdf.set_y(pdf.get_y() + lado + 1)
+
+
+def dibujar_qr_leyenda(pdf: Libro, b: dict) -> None:
+    pdf.set_font(pdf.F, "I", 8.5)
+    pdf.set_text_color(*TINTA_SUAVE)
+    pdf.cell(pdf.util, 5, b["campos"].get("x", "").strip(), align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(*TINTA)
+
+
 def dibujar_licencia(pdf: Libro, b: dict, url: str) -> None:
-    pdf.set_y(max(pdf.get_y() + 8, pdf.base - 48))
+    pdf.set_y(max(pdf.get_y() + 6, pdf.base - 34))
     pdf.set_font(pdf.F, "", 9)
     pdf.set_text_color(*TINTA_SUAVE)
     pdf.multi_cell(pdf.util, 4.6, b["campos"].get("x", "").strip(), align="C", new_x="LMARGIN", new_y="NEXT")
@@ -477,7 +506,8 @@ def dibujar_licencia(pdf: Libro, b: dict, url: str) -> None:
     pdf.set_text_color(*TINTA)
 
 
-def dibujar_generado(pdf: Libro, b: dict, hay_enlaces: bool) -> None:
+def dibujar_generado(pdf: Libro, b: dict, hay_enlaces: bool, paginas: dict[str, int]) -> None:
+    paginas.setdefault("descargas", pdf.page_no())
     if not hay_enlaces:
         pdf.set_y(pdf.h / 2 - 10)
     else:
@@ -523,13 +553,17 @@ def construir(lector: Lector, rutas: dict[str, str], paginas: dict[str, int]) ->
         elif t == "colofon":
             dibujar_colofon(pdf)
         elif t == "descargas-titulo":
-            dibujar_descargas_titulo(pdf, b)
+            dibujar_descargas_titulo(pdf, b, paginas)
         elif t == "enlace":
             dibujar_enlace(pdf, b, base)
+        elif t == "qr":
+            dibujar_qr(pdf, b, lector.carpeta)
+        elif t == "qr-leyenda":
+            dibujar_qr_leyenda(pdf, b)
         elif t == "licencia":
             dibujar_licencia(pdf, b, lector.meta.get("licencia_url", ""))
         elif t == "generado":
-            dibujar_generado(pdf, b, hay_enlaces)
+            dibujar_generado(pdf, b, hay_enlaces, paginas)
     return pdf
 
 
@@ -542,12 +576,17 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--entrada", default="docs/index.html", help="HTML compilado por build.mjs")
     ap.add_argument("--salida", help="PDF de salida (por defecto, junto al HTML, con el título como nombre)")
+    ap.add_argument("--fecha", help="fecha de edición AAAA-MM-DD (por defecto, 2000-01-01); va en los metadatos del PDF")
     a = ap.parse_args()
+    global FECHA_DOC
+    if a.fecha:
+        FECHA_DOC = datetime.strptime(a.fecha, "%Y-%m-%d").replace(tzinfo=timezone.utc)
     entrada = Path(a.entrada)
     if not entrada.exists():
-        sys.exit(f"No existe {entrada}. Ejecuta primero: node chillka-js/build.mjs")
+        sys.exit(f"No existe {entrada}. Ejecuta primero: node chillka/build.mjs")
     html = entrada.read_text(encoding="utf-8")
     lector = Lector()
+    lector.carpeta = entrada.parent
     lector.leer_meta(html)
     lector.feed(html)
     salida = Path(a.salida) if a.salida else entrada.parent / f"{nombre_archivo(lector.meta.get('titulo', 'libro'))}.pdf"

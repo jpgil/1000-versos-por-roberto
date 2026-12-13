@@ -5,8 +5,8 @@ Este repositorio combina tres tipos de material, cada uno con su licencia.
 | Qué | Dónde | Licencia |
 | --- | --- | --- |
 | **El libro** «1000 versos por Roberto»: textos, portada y el libro generado (`content/`, `docs/`) | Todo el contenido literario | [Creative Commons Atribución-NoComercial-SinObraDerivada 4.0 Internacional (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) |
-| **El código de chillka-js**: compilador, lector, generadores de PDF y EPUB, temas | `chillka-js/` (excepto `fonts/`), `pyproject.toml` | [Apache License 2.0](chillka-js/LICENSE) |
-| **La tipografía EB Garamond** | `chillka-js/fonts/` | [SIL Open Font License 1.1](chillka-js/fonts/OFL.txt) |
+| **El código de chillka**: compilador, lector, generadores de PDF y EPUB, temas | `chillka/` (excepto `fonts/`), `pyproject.toml` | [Apache License 2.0](chillka/LICENSE) |
+| **La tipografía EB Garamond** | `chillka/fonts/` | [SIL Open Font License 1.1](chillka/fonts/OFL.txt) |
 
 ## El libro: CC BY-NC-ND 4.0
 
@@ -25,6 +25,6 @@ Texto legal completo: <https://creativecommons.org/licenses/by-nc-nd/4.0/legalco
 
 ## El código: Apache 2.0
 
-Copyright 2026 Juan Pablo Gil. El código se ofrece «tal cual», sin garantías de ningún tipo (ver [chillka-js/LICENSE](chillka-js/LICENSE) y [chillka-js/NOTICE](chillka-js/NOTICE)).
+Copyright 2026 Juan Pablo Gil. El código se ofrece «tal cual», sin garantías de ningún tipo (ver [chillka/LICENSE](chillka/LICENSE) y [chillka/NOTICE](chillka/NOTICE)).
 
 Las licencias Creative Commons no están pensadas para software; por eso el código tiene la suya, distinta de la del libro.

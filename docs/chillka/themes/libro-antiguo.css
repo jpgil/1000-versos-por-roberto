@@ -1,5 +1,5 @@
 /*
- * chillka-js · tema «libro antiguo»
+ * chillka · tema «libro antiguo»
  * Papel marfil, tinta sepia, serif clásica (EB Garamond), versalitas y adornos.
  * Se carga después de ../book.css y le cambia los colores, la tipografía y los adornos.
  * Para crear otro tema, copia este archivo y cambia los valores.
@@ -48,7 +48,7 @@ body {
 .verso.etiqueta { color: var(--tinta-suave); }
 .colofon { color: var(--tinta-suave); }
 .descargas a { text-decoration-color: var(--tinta-suave); }
-.licencia, .generado { color: var(--tinta-suave); }
+.licencia, .generado, .qr-leyenda { color: var(--tinta-suave); }
 
 /* Visor */
 html.visor body { background: radial-gradient(ellipse at 50% 40%, #e7dec9 0%, var(--mesa) 75%); }

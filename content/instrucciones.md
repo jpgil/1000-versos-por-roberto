@@ -4,7 +4,7 @@ Updated: 2026-12-13
 ---
 # Cómo escribir `content/libro.md`
 
-El libro entero sale de **un solo archivo Markdown**: `content/libro.md`. Se edita ahí, se ejecuta `node chillka-js/build.mjs` y el compilador regenera la carpeta `docs/`: el libro (`index.html`), el PDF y el EPUB que pida `chillka.yml`, `robots.txt`, `sitemap.xml` y una copia del lector. Nada de eso se edita a mano.
+El libro entero sale de **un solo archivo Markdown**: `content/libro.md`. Se edita ahí, se ejecuta `node chillka/build.mjs` y el compilador regenera la carpeta `docs/`: el libro (`index.html`), el PDF y el EPUB que pida `chillka.yml`, `robots.txt`, `sitemap.xml` y una copia del lector. Nada de eso se edita a mano.
 
 Qué artefactos se generan (`web`, `pdf`, `epub`), el nombre de los archivos y la carpeta publicada se configuran en `chillka.yml`, en la raíz del repositorio.
 
@@ -15,8 +15,9 @@ Van al inicio del archivo, entre dos líneas `---`.
 | Propiedad | Para qué sirve |
 | --- | --- |
 | `titulo`, `antetitulo`, `subtitulo`, `pie` | Textos de la portada. En el título, « por » se compone en cursiva y salta de línea. |
-| `tema` | Tema visual de `chillka-js/themes/` (por defecto, `libro-antiguo`). |
+| `tema` | Tema visual de `chillka/themes/` (por defecto, `libro-antiguo`). |
 | `idioma`, `descripcion`, `url` | Metadatos para buscadores y redes. `url` es la dirección pública del libro (la del QR) y genera el `canonical` y el sitemap; debe terminar en `/`. |
+| `fecha` | Fecha de edición `AAAA-MM-DD`. Va en los metadatos del EPUB y del PDF; al ser fija, compilar dos veces da archivos idénticos (necesario para el hook de pre-commit). Actualizarla cuando se publique una versión nueva. |
 | `titular`, `anio`, `licencia`, `licencia_url` | Autoría y licencia del libro. Se muestran en la última página («© 2026 Titular. Obra bajo licencia …») y en los metadatos (`rel="license"`, JSON-LD). `anio` es opcional (por defecto, el año actual). |
 | `prosa` | Lista de capítulos escritos en prosa (se justifican y las líneas se unen en párrafos). |
 | `omitir` | Capítulos que no se publican (por ejemplo, el índice de trabajo del autor). |
@@ -42,7 +43,7 @@ Lo que se ignora al publicar: los callouts (`> [!success] …`, notas del autor)
 
 ## Recuento de versos
 
-`node chillka-js/build.mjs --revisar` muestra los versos por capítulo y cuántos faltan para 1000, con el mismo criterio del autor: se cuentan los versos y las líneas de los cuentos, no los títulos ni las aclaraciones entre paréntesis.
+`node chillka/build.mjs --revisar` muestra los versos por capítulo y cuántos faltan para 1000, con el mismo criterio del autor: se cuentan los versos y las líneas de los cuentos, no los títulos ni las aclaraciones entre paréntesis.
 
 ## Lectura y papel
 

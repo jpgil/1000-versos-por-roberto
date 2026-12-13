@@ -1,5 +1,5 @@
 /*
- * chillka-js · estructura del libro (sin colores ni tipografías propias).
+ * chillka · estructura del libro (sin colores ni tipografías propias).
  * Tres contextos, un mismo marcado (lo genera build.mjs):
  *   - html.visor   → reader.js pagina el texto en hojas (doble hoja o una hoja).
  *   - sin JS       → el texto se lee como una sola columna con desplazamiento.
@@ -87,12 +87,14 @@ body {
 
 .colofon { margin: 2em 0; text-align: center; font-size: 1.4em; }
 
-/* Última página: enlaces de descarga y firma de chillka-js */
+/* Última página: enlaces de descarga y firma de chillka */
 .descargas { margin: 12% 0 0; text-align: center; }
 .descargas-titulo { margin: 0 0 1.2em; font-size: 1em; font-weight: normal; letter-spacing: 0.18em; text-transform: uppercase; }
 .descargas ul { list-style: none; margin: 0 0 2.4em; padding: 0; }
 .descargas li { margin: 0.7em 0; }
 .descargas a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.descargas .qr { display: block; width: 7.5em; height: 7.5em; margin: 0 auto; }
+.qr-leyenda { margin: 0.4em 0 1.8em; font-size: 0.8em; font-style: italic; }
 .licencia { margin: 0 0 1.6em; font-size: 0.8em; }
 .generado { margin: 0; font-size: 0.85em; font-style: italic; }
 hr.salto { display: none; }

@@ -3,10 +3,10 @@
  * Compilador del libro: content/libro.md  →  docs/index.html
  *
  * Uso (desde la carpeta del libro):
- *        node chillka-js/build.mjs             compila y muestra el recuento de versos
- *        node chillka-js/build.mjs --revisar   solo muestra el recuento, no escribe
- *        node chillka-js/build.mjs --sin-pdf   compila sin regenerar el PDF (más rápido)
- *        node chillka-js/build.mjs ruta/libro  compila otra carpeta de libro
+ *        node chillka/build.mjs             compila y muestra el recuento de versos
+ *        node chillka/build.mjs --revisar   solo muestra el recuento, no escribe
+ *        node chillka/build.mjs --sin-pdf   compila sin regenerar el PDF (más rápido)
+ *        node chillka/build.mjs ruta/libro  compila otra carpeta de libro
  *
  * Sin dependencias. Las reglas de escritura del manuscrito están en
  * content/instrucciones.md; aquí solo se transforman en HTML.
@@ -27,7 +27,7 @@ const raiz = resolve(argumentos[0] || process.cwd());
 const RUTA_CONFIG = join(raiz, 'chillka.yml');
 const config = existsSync(RUTA_CONFIG) ? leerPropiedades(`---\n${readFileSync(RUTA_CONFIG, 'utf8')}\n---\n`).props : {};
 const FUENTE = resolve(raiz, config.libro || 'content/libro.md');
-const rutaLib = 'chillka-js';   // el lector se copia junto al libro, en <salida>/chillka-js/
+const rutaLib = 'chillka';   // el lector se copia junto al libro, en <salida>/chillka/
 const META = 1000;
 
 // ---------------------------------------------------------------------------
@@ -202,7 +202,7 @@ function compilar(texto) {
 }
 
 // ---------------------------------------------------------------------------
-// Última página: enlaces de descarga (según chillka.yml) y firma de chillka-js
+// Última página: enlaces de descarga (según chillka.yml) y firma de chillka
 
 const FORMATOS = {
   pdf: { etiqueta: 'PDF para imprimir (A5)', extension: 'pdf' },
@@ -217,11 +217,11 @@ function lineaLicencia(props) {
   return `  <p class="licencia">${props.titular ? `© ${anio} ${escapar(props.titular)}.` : ''}${lic ? ` Obra bajo licencia ${lic}.` : ''}</p>\n`;
 }
 
-function bloqueDescargas(descargas, props = {}) {
+function bloqueDescargas(descargas, props = {}, qr = false) {
   const lista = descargas.map((d) => `    <li><a href="${escapar(d.archivo)}" download>${escapar(d.etiqueta)}</a></li>`).join('\n');
   return `<hr class="salto">
 <section class="descargas" id="descargas">
-${descargas.length ? `  <h2 class="descargas-titulo">Descargar este libro</h2>\n  <ul>\n${lista}\n  </ul>\n` : ''}${lineaLicencia(props)}  <p class="generado">Generado con <span class="chillka">chillka-js</span></p>
+${descargas.length ? `  <h2 class="descargas-titulo">Descargar este libro</h2>\n  <ul>\n${lista}\n  </ul>\n` : ''}${qr ? `  <img class="qr" src="qr.svg" alt="Código QR con la dirección del libro">\n  <p class="qr-leyenda">Escanea para abrir el libro</p>\n` : ''}${lineaLicencia(props)}  <p class="generado">Generado con <span class="chillka">chillka</span></p>
 </section>`;
 }
 
@@ -231,15 +231,17 @@ const nombreArchivo = (texto) => texto.normalize('NFKD').replace(/[\u0300-\u036f
 // ---------------------------------------------------------------------------
 // Página
 
-function pagina({ props, indice, cuerpoHtml, descargas = [] }) {
+function pagina({ props, indice, cuerpoHtml, descargas = [], qr = false }) {
   const t = (k, d = '') => escapar(props[k] || d);
   const titulo = props.titulo || 'Libro';
   const tituloHtml = escapar(titulo).replace(/\s+por\s+/, '<br><span class="titulo-por">por</span> ');
   const descripcion = [props.subtitulo, props.antetitulo].filter(Boolean).join('. ');
   const filaPortada = `<li><a href="#portada" data-ir="portada"><span class="ind-numero"></span><span class="ind-nombre">Portada</span><span class="ind-relleno"></span><span class="ind-pagina"></span></a></li>`;
+  const nombreFinal = descargas.length || qr ? 'Descargas' : 'Licencia';
+  const filaFinal = `<li><a href="#descargas" data-ir="descargas"><span class="ind-numero"></span><span class="ind-nombre">${nombreFinal}</span><span class="ind-relleno"></span><span class="ind-pagina"></span></a></li>`;
   const filasIndice = filaPortada + '\n' + indice.map((c) =>
     `<li><a href="#${c.id}" data-ir="${c.id}"><span class="ind-numero">${c.numero}</span>` +
-    `<span class="ind-nombre">${enLinea(c.nombre)}</span><span class="ind-relleno"></span><span class="ind-pagina"></span></a></li>`).join('\n');
+    `<span class="ind-nombre">${enLinea(c.nombre)}</span><span class="ind-relleno"></span><span class="ind-pagina"></span></a></li>`).join('\n') + '\n' + filaFinal;
 
   return `<!DOCTYPE html>
 <!-- ARCHIVO GENERADO por build.mjs desde content/libro.md. No editar a mano: editar el manuscrito y volver a compilar. -->
@@ -290,7 +292,7 @@ ${cuerpoHtml}
 
 <p class="colofon">❦</p>
 
-${bloqueDescargas(descargas, props)}
+${bloqueDescargas(descargas, props, qr)}
 </article>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
 <script src="${rutaLib}/reader.js"></script>
@@ -304,6 +306,8 @@ ${bloqueDescargas(descargas, props)}
 const resultado = compilar(readFileSync(FUENTE, 'utf8'));
 const artefactos = (Array.isArray(config.artefactos) && config.artefactos.length ? config.artefactos : ['web']).map((a) => a.toLowerCase());
 const nombre = config.nombre || nombreArchivo(resultado.props.titulo || 'libro');
+resultado.qr = artefactos.includes('qr') && Boolean(resultado.props.url);
+if (artefactos.includes('qr') && !resultado.props.url) console.warn('Aviso: «qr» está activado pero falta «url» en libro.md; no se genera el QR.');
 resultado.descargas = artefactos.filter((a) => FORMATOS[a]).map((a) => ({
   formato: a, etiqueta: FORMATOS[a].etiqueta, archivo: `${nombre}.${FORMATOS[a].extension}`,
 }));
@@ -331,11 +335,11 @@ if (!process.argv.includes('--revisar')) {
   // Copia del lector y de los temas (la carpeta publicada debe bastarse sola). Las herramientas
   // de generación (build, epub, pdf, tipografías) se quedan fuera: el navegador no las necesita.
   if (carpeta !== raiz) {
-    const destino = join(carpeta, 'chillka-js');
+    const destino = join(carpeta, 'chillka');
     rmSync(destino, { recursive: true, force: true });
-    cpSync(join(raiz, 'chillka-js'), destino, {
+    cpSync(join(raiz, 'chillka'), destino, {
       recursive: true,
-      filter: (origen) => !['build.mjs', 'epub.mjs', 'pdf.py', 'fonts', 'README.md', '.DS_Store'].includes(basename(origen)),
+      filter: (origen) => !['build.mjs', 'epub.mjs', 'pdf.py', 'qr.py', 'fonts', 'README.md', '.DS_Store'].includes(basename(origen)),
     });
   }
 
@@ -345,8 +349,18 @@ if (!process.argv.includes('--revisar')) {
   if (url) writeFileSync(join(carpeta, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc></url>\n</urlset>\n`);
   console.log(`Escrito ${join(salida, 'index.html')} · ${resultado.indice.length} capítulos.`);
 
+  if (resultado.qr) {
+    // El QR lo genera un script de Python (proyecto uv, biblioteca segno).
+    const r = spawnSync('uv', ['run', 'chillka/qr.py', '--url', props.url, '--salida', salida], { cwd: raiz, stdio: 'inherit' });
+    if (r.error || r.status !== 0) {
+      console.error('No se pudo generar el QR. ¿Está instalado uv? (https://docs.astral.sh/uv/)');
+      process.exitCode = 1;
+    }
+  }
   if (artefactos.includes('epub')) {
-    const epub = crearEpub(resultado, { nombre, url: props.url });
+    const rutaQr = join(carpeta, 'qr.png');
+    const qrPng = resultado.qr && existsSync(rutaQr) ? readFileSync(rutaQr) : null;
+    const epub = crearEpub(resultado, { nombre, url: props.url, qrPng });
     writeFileSync(join(carpeta, `${nombre}.epub`), epub);
     console.log(`Escrito ${join(salida, `${nombre}.epub`)} · ${(epub.length / 1024).toFixed(0)} KB`);
   }
@@ -355,8 +369,8 @@ if (!process.argv.includes('--revisar')) {
       console.log('PDF omitido (--sin-pdf).');
     } else {
       // El PDF lo arma un script de Python (proyecto uv) a partir del HTML recién escrito.
-      const r = spawnSync('uv', ['run', 'chillka-js/pdf.py', '--entrada', join(salida, 'index.html'),
-        '--salida', join(salida, `${nombre}.pdf`)], { cwd: raiz, stdio: 'inherit' });
+      const r = spawnSync('uv', ['run', 'chillka/pdf.py', '--entrada', join(salida, 'index.html'),
+        '--salida', join(salida, `${nombre}.pdf`), ...(props.fecha ? ['--fecha', props.fecha] : [])], { cwd: raiz, stdio: 'inherit' });
       if (r.error || r.status !== 0) {
         console.error('No se pudo generar el PDF. ¿Está instalado uv? (https://docs.astral.sh/uv/) Se sigue sin PDF.');
         process.exitCode = 1;

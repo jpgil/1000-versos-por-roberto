@@ -1,5 +1,5 @@
 /*
- * chillka-js · lector del libro: convierte el texto compilado (#texto) en hojas que se pasan
+ * chillka · lector del libro: convierte el texto compilado (#texto) en hojas que se pasan
  * con el efecto de página que se dobla, usando StPageFlip (page-flip, MIT), cargada
  * desde un CDN en index.html. Si la biblioteca no carga, el libro se lee como una
  * columna de texto normal (el HTML ya trae todo el texto).
@@ -373,7 +373,7 @@
         cabeza = medida.doble && i % 2 ? tituloLibro : p.dataset.capitulo;
       }
       p.querySelector('.cabeza').textContent = cabeza;
-      p.querySelectorAll('.capitulo[data-ancla], .portada[data-ancla]').forEach((c) => { capituloEn[c.dataset.ancla] = i; });
+      p.querySelectorAll('.capitulo[data-ancla], .portada[data-ancla], .descargas[data-ancla]').forEach((c) => { capituloEn[c.dataset.ancla] = i; });
     });
     paginas.forEach((p) => {
       p.querySelectorAll('.indice a[data-ir]').forEach((a) => {

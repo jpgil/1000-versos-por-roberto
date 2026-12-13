@@ -1,4 +1,4 @@
-# Configuración de chillka-js para este libro.
+# Configuración de chillka para este libro.
 # El manuscrito y los datos del libro (título, url, tema…) están en content/libro.md;
 # aquí solo se decide qué se genera y dónde.
 
@@ -15,8 +15,10 @@ nombre: 1000-versos-por-roberto
 #   web   Libro web con visor, SEO, robots.txt y sitemap.xml  → docs/index.html
 #   pdf   PDF A5 para imprimir (requiere uv: ver pyproject.toml) → docs/<nombre>.pdf
 #   epub  Libro electrónico para Kindle y otros lectores          → docs/<nombre>.epub
-# La última página del libro enlaza a los que estén activados aquí.
+#   qr    Código QR con la «url» del libro (requiere uv)           → docs/qr.svg y docs/qr.png
+# La última página del libro enlaza a los PDF y EPUB activados y muestra el QR si está activado.
 artefactos:
   - web
   - pdf
   - epub
+  - qr
