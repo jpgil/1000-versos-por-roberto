@@ -1,0 +1,108 @@
+/* Presentación del libro: estética de libro antiguo.
+   El contenido vive en content/; aquí solo hay estilo. */
+
+:root {
+  --papel: #f5efe2;
+  --papel-sombra: #e9dfc8;
+  --tinta: #2b241d;
+  --tinta-suave: #6b5d4c;
+  --serif: "EB Garamond", "Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--papel);
+  background-image: radial-gradient(ellipse at center, var(--papel) 55%, var(--papel-sombra) 100%);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: clamp(17px, 2.2vw, 21px);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.portada {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+.marco {
+  width: min(32rem, 100%);
+  padding: clamp(2rem, 7vw, 4rem) clamp(1.5rem, 6vw, 3.5rem);
+  text-align: center;
+  border: 1px solid var(--tinta);
+  outline: 1px solid var(--tinta);
+  outline-offset: 6px;
+}
+
+.antetitulo,
+.estado,
+.pie {
+  font-variant: small-caps;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+}
+
+.antetitulo {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.ornamento {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+.titulo {
+  margin: 0.4rem 0 0;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 9vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+.titulo-por {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.6em;
+}
+
+.filete {
+  width: 40%;
+  margin: 1.6rem auto;
+  border-top: 1px solid var(--tinta);
+}
+
+.subtitulo {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.15em;
+}
+
+.estado {
+  margin: 2.4rem 0 0;
+  font-size: 1.1em;
+}
+
+.ornamento-pie {
+  margin-top: 2.4rem;
+  font-size: 0.8em;
+  letter-spacing: 0.6em;
+  color: var(--tinta-suave);
+}
+
+.pie {
+  margin: 0.8rem 0 0;
+  font-size: 0.85em;
+  color: var(--tinta-suave);
+}

@@ -1,0 +1,15 @@
+{
+  "titulo": "1000 versos por Roberto",
+  "homenajeado": "Roberto Castillo",
+  "fuente": "content/libro.md",
+  "portada": {
+    "antetitulo": "Libro homenaje",
+    "subtitulo": "Poesía criolla, sonetos y cuentos",
+    "estado": "Próximamente",
+    "pie": "Paranal · 2026"
+  },
+  "visor": {
+    "modo": "portada",
+    "paginacion": "estrofas"
+  }
+}
