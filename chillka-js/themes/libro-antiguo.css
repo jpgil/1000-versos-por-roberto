@@ -47,6 +47,8 @@ body {
 .marca-nota { color: var(--tinta-suave); }
 .verso.etiqueta { color: var(--tinta-suave); }
 .colofon { color: var(--tinta-suave); }
+.descargas a { text-decoration-color: var(--tinta-suave); }
+.licencia, .generado { color: var(--tinta-suave); }
 
 /* Visor */
 html.visor body { background: radial-gradient(ellipse at 50% 40%, #e7dec9 0%, var(--mesa) 75%); }

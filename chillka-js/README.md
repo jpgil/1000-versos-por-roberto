@@ -4,7 +4,7 @@ Biblioteca que compila un libro escrito en Markdown a una página estática y lo
 
 | Archivo | Rol |
 | --- | --- |
-| `build.mjs` | Compilador (Node, sin dependencias). Lee `content/libro.md` de la carpeta del libro y escribe `<salida>/index.html` (por defecto `artefactos/`, propiedad `salida`), `robots.txt` y `sitemap.xml`. |
+| `build.mjs` | Compilador (Node, sin dependencias). Lee `content/libro.md` de la carpeta del libro y escribe en `docs/` (propiedad `salida`) el `index.html`, `robots.txt`, `sitemap.xml` y una copia del lector y del tema.txt` y `sitemap.xml`. |
 | `reader.js` | Lector: pagina el texto y lo monta con [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT, desde jsDelivr). |
 | `book.css` | Estructura: paginación, visor, barra, impresión A5. Solo trae valores neutros. |
 | `themes/libro-antiguo.css` | **Tema actual**: papel marfil, tinta sepia, EB Garamond, versalitas y adornos. |
@@ -19,7 +19,7 @@ node chillka-js/build.mjs --revisar  # solo el recuento de versos
 node chillka-js/build.mjs ruta/libro # compila otra carpeta
 ```
 
-El `index.html` generado enlaza `book.css` y `reader.js` con rutas relativas a `chillka-js/` (el compilador calcula la ruta según `salida`), así que la carpeta debe publicarse junto con él.
+El `index.html` generado enlaza `chillka-js/book.css` y `chillka-js/reader.js` con rutas relativas; el compilador copia esa carpeta (sin `build.mjs`) junto al libro, para que `docs/` se publique sola.
 
 ## Ajustes
 
@@ -33,3 +33,13 @@ El aspecto vive en `themes/<nombre>.css`, que se carga después de `book.css`. S
 ## Pendiente para independizarla
 
 Los textos de la interfaz (ayuda, avisos, botones) están escritos para este libro; falta volverlos configurables y definir cómo se versiona la biblioteca.
+
+## Artefactos y configuración
+
+La carpeta del libro lleva un `chillka.yml` con la configuración: `libro` (manuscrito), `salida` (carpeta publicada), `nombre` (base de los archivos) y `artefactos` (`web`, `pdf`, `epub`). `build.mjs` genera lo que se pida y la última página del libro enlaza a los PDF y EPUB activados, con la firma «Generado con chillka-js».
+
+| Archivo | Rol |
+| --- | --- |
+| `epub.mjs` | EPUB 3 sin dependencias (zip propio, un XHTML por capítulo, índice de navegación). |
+| `pdf.py` | PDF A5 en Python con `fpdf2`; se ejecuta con `uv run` y necesita el `pyproject.toml` de la raíz del libro. |
+| `fonts/` | EB Garamond (OFL) para el PDF; no se copia a la carpeta publicada. |

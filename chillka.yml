@@ -1,0 +1,22 @@
+# Configuración de chillka-js para este libro.
+# El manuscrito y los datos del libro (título, url, tema…) están en content/libro.md;
+# aquí solo se decide qué se genera y dónde.
+
+# Manuscrito (por defecto, content/libro.md).
+libro: content/libro.md
+
+# Carpeta publicada por GitHub Pages (rama main, carpeta /docs). Todo lo generado va aquí dentro.
+salida: docs
+
+# Base del nombre de los archivos descargables (nombre.pdf, nombre.epub).
+nombre: 1000-versos-por-roberto
+
+# Artefactos a generar. «web» siempre se genera (el PDF y el EPUB se arman a partir de él).
+#   web   Libro web con visor, SEO, robots.txt y sitemap.xml  → docs/index.html
+#   pdf   PDF A5 para imprimir (requiere uv: ver pyproject.toml) → docs/<nombre>.pdf
+#   epub  Libro electrónico para Kindle y otros lectores          → docs/<nombre>.epub
+# La última página del libro enlaza a los que estén activados aquí.
+artefactos:
+  - web
+  - pdf
+  - epub

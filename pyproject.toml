@@ -1,0 +1,12 @@
+[project]
+name = "1000-versos-por-roberto"
+version = "0.1.0"
+description = "Herramientas en Python de chillka-js: generación del PDF del libro"
+requires-python = ">=3.11"
+dependencies = [
+    "fpdf2>=2.8",     # escritura del PDF
+    "pyphen>=0.16",   # separación silábica en español para el texto justificado
+]
+
+[tool.uv]
+package = false      # son scripts, no un paquete instalable
