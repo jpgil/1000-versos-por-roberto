@@ -6,7 +6,7 @@ pie: Paranal · 2026
 idioma: es
 url: https://jpgil.github.io/1000-versos-por-roberto/
 titular: Juan Pablo Gil
-fecha: 2026-12-13
+fecha: 2026-12-14
 licencia: CC BY-NC-ND 4.0
 licencia_url: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es
 descripcion: Libro homenaje a Roberto Castillo, jubilado de Paranal: poesía criolla, sonetos, cuecas, décimas y cuentos.
@@ -20,13 +20,14 @@ verso:
   - VIII - El ROBO DEL TREN
   - IX - CUECA LARGA DE INSTRUMENTACIÓN
   - X - Décimas
-  - XI - SONETO
+  - XI - Volvieron las Golondrinas (P. Bunout)
+  - XII - SONETO
 omitir:
   - ÍNDICE
 ---
 > [!success] Meta
 > Mil versos repartidos en diversas obras. Se cuentan los versos y las líneas de los cuentos, no títulos ni aclaraciones en paréntesis.
-> Recuento actual: 674 versos en poemas + 41 líneas en cuentos = **715 versos** en total (faltan 285).
+> Recuento actual: 739 versos en poemas + 41 líneas en cuentos = **780 versos** en total (faltan 220).
 
 ## ÍNDICE
 
@@ -44,7 +45,8 @@ omitir:
 - [[#IX - CUECA LARGA DE INSTRUMENTACIÓN]]
 - [[#X - Décimas]]
   - La Misa en Paranal · Décima anafórica
-- [[#XI - SONETO]]
+- [[#XI - Volvieron las Golondrinas (P. Bunout)]]
+- [[#XII - SONETO]]
 - [[#Colaboradores]]
 
 ## INTRODUCCIÓN
@@ -55,11 +57,13 @@ Para contar su historia elegí formas tradicionales de la poesía criolla, habit
 
 Estas páginas están pensadas para leerse en voz alta, cantarse o abrirse al azar cuando den ganas de sonreír. Cuando un amigo así baja del cerro por última vez, el desierto se siente un poco más quieto. Que cada estrofa acompañe a Roberto en su nuevo viaje, con la misma alegría y chispa que dejó grabada en nuestros corazones.
 
+*-- Juan Pablo Gil, Paranal 2006.*
+
 ## I - SONETO
 
 Que cante algún cantor como esa estrella
 que mira su cabello y alma blanca
-las cuerdas, al tañir, un verso arranca
+las cuerdas, al tañer, un verso arranca
 que más que una elegía, ya es querella.
 
 Pues, ay, su despedida deja huella
@@ -598,8 +602,6 @@ lenguaje Humano dice:
 *o una luciérnaga?*
 
 
----
-
 **ESTACION LONCOCHE**
 
 El hombre levantó tranquilamente la vista mirando al joven
@@ -1002,7 +1004,60 @@ EN TAN GRACIOSA BELLEZA
 ¿Quién es uno entre millones?
 Quién será... más que Roberto.
 
-## XI - SONETO
+## XI - Volvieron las Golondrinas (P. Bunout)
+*(Versos enviados por Pablo Bunout)*
+
+La vida entre los jardines
+de sueños que ya marchitos
+perdido su colorido
+ahogándose entre malezas.
+
+La vida se vuelve arena
+perdida en vientos ligeros
+Y cuando llega el momento
+de sopesar lo vivido
+el corazón se hace niño
+y ruega un amor sincero.
+
+Volaron las golondrinas
+que llegaron con el cuento
+que de una tierra porfía
+se embarcaba un tal Roberto.
+
+Y en una valija chica
+Llena de un rosal de sueños
+Venía a entregar sus manos
+Su espíritu y su talento
+bastaba escuchar su risa
+y saber que era el tal Roberto.
+
+Amigo de las tertulias
+Pasión por los instrumentos
+Se ganaba con los años
+El título de maestro.
+
+Más sabía de un gran secreto
+De una misteriosa alquimia
+Que haya en sus tierras sabían
+Quitaba cualquier tormento
+Robertito sonreía
+Y espantaba los lamentos.
+
+Y así pasaban los años
+Entre prismas y entre espectros
+La nieve cubrió el estadio
+Mas no el corazón contento.
+
+Su jardín aun florecía
+No marchitó con el tiempo
+Pues Robertito sabía
+Sembrar de alegría el huerto
+La vida el respondía
+Con un Castillo de cuento.
+
+Volvieron las golondrinas...
+
+## XII - SONETO
 
 Fluye el río y en su devenir
 aleja y deja atrás días pasados
@@ -1025,4 +1080,6 @@ y nunca tus sonrisas se terminen.
 
 
 ## Colaboradores
-Agradezco a sus amigos y colegas y que me enviaron historias, anécdotas y frases memorables, ellos son fuente inagotable de las historias de Roberto. Los menciono acá sin más orden que el azar y si alguno se me quedó en el tintero, espero me sabrá perdonar: Michael Cantzler, Sergio Abadie, Javier Valenzuela, Jorge "Mono" Santana, Pierre Bourget, Maxime Boccas, Andrea Acuña, Guillaume Blanchard, Pablo Bunout, Guillermo Valdés, Aldo Pizarro, Juan Beltrán, Gonzalo Rovere, Leonel Rivas, Antonio Manescau, Rodrigo Parra, Andrés Pino, Iván Muñoz, Luis Caniguante, Rodrigo Huerta, Mario Tapia, Eduardo Garcés, Fernando Salgado,
+Agradezco a sus amigos y colegas y que me enviaron historias, anécdotas y frases memorables, ellos son fuente inagotable de las historias de Roberto. Los menciono acá sin más orden que el azar y si alguno se me quedó en el tintero, me sabrá perdonar.
+
+Michael Cantzler, Sergio Abadie, Javier Valenzuela, Jorge "Mono" Santana, Pierre Bourget, Maxime Boccas, Andrea Acuña, Guillaume Blanchard, Pablo Bunout, Guillermo Valdés, Aldo Pizarro, Juan Beltrán, Gonzalo Rovere, Leonel Rivas, Antonio Manescau, Rodrigo Parra, Andrés Pino, Iván Muñoz, Luis Caniguante, Rodrigo Huerta, Mario Tapia, Eduardo Garcés, Fernando Salgado, Patricia Guajardo.
