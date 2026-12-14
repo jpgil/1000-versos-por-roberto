@@ -57,8 +57,8 @@
 
   // Preferencias del lector (se guardan en el navegador).
   const ESCALAS = [0.85, 1, 1.15, 1.3, 1.5];
-  const guardado = (k, d) => { try { const v = localStorage.getItem('versos.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
-  const guardar = (k, v) => { try { localStorage.setItem('versos.' + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } };
+  const guardado = (k, d) => { try { const v = localStorage.getItem('chillka.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const guardar = (k, v) => { try { localStorage.setItem('chillka.' + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } };
   let escala = ESCALAS.includes(guardado('escala', 1)) ? guardado('escala', 1) : 1; // 1 = tamaño original
   let juntos = guardado('juntos', false) === true;                                    // estrofas sin partir entre hojas (por defecto, pueden partirse)
 

@@ -10,15 +10,19 @@ fecha: 2026-12-13
 licencia: CC BY-NC-ND 4.0
 licencia_url: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es
 descripcion: Libro homenaje a Roberto Castillo, jubilado de Paranal: poesía criolla, sonetos, cuecas, décimas y cuentos.
-prosa:
-  - INTRODUCCIÓN
-  - VI - CUENTOS
-  - Colaboradores
+verso:
+  - I - SONETO
+  - II - BIOGRAFÍA NO OFICIAL
+  - III - CUECAS
+  - IV - EL ESPEJO Y LA ESTRELLA
+  - V - BANQUILLO
+  - VII - BRINDIS
+  - VIII - El ROBO DEL TREN
+  - IX - CUECA LARGA DE INSTRUMENTACIÓN
+  - X - Décimas
+  - XI - SONETO
 omitir:
   - ÍNDICE
-fuera_de_recuento:
-  - INTRODUCCIÓN
-  - Colaboradores
 ---
 > [!success] Meta
 > Mil versos repartidos en diversas obras. Se cuentan los versos y las líneas de los cuentos, no títulos ni aclaraciones en paréntesis.
