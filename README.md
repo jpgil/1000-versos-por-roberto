@@ -36,6 +36,7 @@ El libro lo genera [chillka](https://github.com/pewma-ai/chillka) (PEWMA.AI), qu
 
 | Herramienta | Para qué | Cómo instalarla |
 | --- | --- | --- |
+| [Git](https://git-scm.com) | Clonar el repositorio; `npm` lo usa para descargar chillka desde GitHub | `brew install git` o el instalador oficial |
 | [Node.js](https://nodejs.org) 20 o superior | Compilar el libro web y el EPUB, e instalar chillka | Instalador oficial |
 | [uv](https://docs.astral.sh/uv/) | Generar el PDF y el QR (instala solo Python 3.11 o superior y las dependencias) | `brew install uv` |
 
@@ -80,7 +81,7 @@ npm run build:rapido    # igual, sin regenerar el PDF (más rápido)
 
 ### Hook de pre-commit
 
-`.githooks/pre-commit` ejecuta `npm run build` y agrega `docs/` al commit cuando este incluye cambios en `content/`, `chillka.yml` o `package.json`. Así lo publicado nunca queda desfasado del manuscrito.
+`.githooks/pre-commit` ejecuta `npm run build` y agrega `docs/` al commit cuando este incluye cambios en `content/`, `temas/`, `chillka.yml` o `package.json`. Así lo publicado nunca queda desfasado del manuscrito.
 
 - **Solo corre si hace falta:** un commit que no toca esas rutas (por ejemplo, solo el README) no compila nada.
 - **Si la compilación falla, el commit se detiene** y muestra el error (manuscrito con problemas, falta `npm install`, `uv` sin instalar). Para saltarlo en un commit puntual: `git commit --no-verify`.
