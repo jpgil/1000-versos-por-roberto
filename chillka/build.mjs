@@ -331,6 +331,8 @@ if (!process.argv.includes('--revisar')) {
   const carpeta = resolve(raiz, salida);
   mkdirSync(carpeta, { recursive: true });
   writeFileSync(join(carpeta, 'index.html'), pagina(resultado));
+  // GitHub Pages busca .nojekyll dentro de la carpeta publicada: sin él ejecuta Jekyll sobre el libro.
+  writeFileSync(join(carpeta, '.nojekyll'), '');
 
   // Copia del lector y de los temas (la carpeta publicada debe bastarse sola). Las herramientas
   // de generación (build, epub, pdf, tipografías) se quedan fuera: el navegador no las necesita.
