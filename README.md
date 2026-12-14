@@ -4,7 +4,7 @@ Libro homenaje de poesía criolla, sonetos y cuentos para **Roberto Castillo**, 
 
 [**Leer en línea**](https://jpgil.github.io/1000-versos-por-roberto/) · [PDF para imprimir](https://jpgil.github.io/1000-versos-por-roberto/1000-versos-por-roberto.pdf) · [EPUB para Kindle](https://jpgil.github.io/1000-versos-por-roberto/1000-versos-por-roberto.epub)
 
-**Contenido de este documento:** [El libro](#el-libro) · [Estado](#estado) · [Instalación](#instalación) · [Uso](#uso) · [Configuración](#configuración) · [Estructura](#estructura-del-repositorio) · [Publicación](#publicación) · [Solución de problemas](#solución-de-problemas) · [Licencia](#licencia)
+**Contenido de este documento:** [El libro](#el-libro) · [Estado](#estado) · [Instalación](#instalación) · [Uso](#uso) · [Configuración](#configuración) · [Estructura](#estructura-del-repositorio) · [Publicación](#publicación) · [Solución de problemas](#solución-de-problemas) · [Sobre el autor](#sobre-el-autor) · [Licencia](#licencia)
 
 ---
 
@@ -158,6 +158,12 @@ La dirección resultante es `https://<usuario>.github.io/<repositorio>/` y tiene
 | Tras hacer push, el sitio no cambia | Esperar el despliegue (ver «Cada publicación»). Si cambió la fuente de Pages, pedir un build a mano. |
 | El sitio da 404 tras mover o crear Pages | Falta el primer despliegue: `gh api -X POST repos/jpgil/1000-versos-por-roberto/pages/builds`. |
 | El libro se ve sin hojas que se doblan | No hay conexión: la animación se carga desde un CDN. El texto se lee igual. |
+
+## Sobre el autor
+
+**Juan Pablo Gil Ramírez** — Ingeniero Acústico (UACH), Magíster en Modelación Matemática (UFRO). Deputy Manager of Paranal Software Group en el European Southern Observatory (ESO).
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Juan_Pablo_Gil-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/juan-gil-r/) [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--6219--1818-A6CE39?style=flat-square&logo=orcid)](https://orcid.org/0009-0003-6219-1818) [![GitHub](https://img.shields.io/badge/GitHub-@jpgil-181717?style=flat-square&logo=github)](https://github.com/jpgil)
 
 ## Licencia
 
