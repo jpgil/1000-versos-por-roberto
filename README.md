@@ -81,12 +81,7 @@ npm run build:rapido    # igual, sin regenerar el PDF (más rápido)
 
 ### Hook de pre-commit
 
-`.githooks/pre-commit` ejecuta `npm run build` y agrega `docs/` al commit cuando este incluye cambios en `content/`, `temas/`, `chillka.yml` o `package.json`. Así lo publicado nunca queda desfasado del manuscrito.
-
-- **Solo corre si hace falta:** un commit que no toca esas rutas (por ejemplo, solo el README) no compila nada.
-- **Si la compilación falla, el commit se detiene** y muestra el error (manuscrito con problemas, falta `npm install`, `uv` sin instalar). Para saltarlo en un commit puntual: `git commit --no-verify`.
-- **Compila el directorio de trabajo**, no solo lo preparado con `git add`: conviene commitear los cambios del libro completos.
-- **Es reproducible:** las fechas de los metadatos del EPUB y del PDF salen de la propiedad `fecha` de `content/libro.md`, no de la hora actual. Compilar dos veces sin cambios da archivos idénticos, así que el hook no ensucia los commits.
+`.githooks/pre-commit` es una copia del hook de chillka ([`plantilla/.githooks/pre-commit`](https://github.com/pewma-ai/chillka/blob/main/plantilla/.githooks/pre-commit)); si cambia allí, hay que copiarlo de nuevo. Cómo funciona y cuándo corre: [guía de publicación de chillka](https://github.com/pewma-ai/chillka/blob/main/docs/publicar-en-github-pages.md#hook-de-pre-commit).
 
 ## Configuración
 
