@@ -4,7 +4,7 @@ Libro homenaje de poesía criolla, sonetos y cuentos para **Roberto Castillo**, 
 
 [**Leer en línea**](https://jpgil.github.io/1000-versos-por-roberto/) · [PDF para imprimir](https://jpgil.github.io/1000-versos-por-roberto/1000-versos-por-roberto.pdf) · [EPUB para Kindle](https://jpgil.github.io/1000-versos-por-roberto/1000-versos-por-roberto.epub)
 
-**Contenido de este documento:** [El libro](#el-libro) · [Estado](#estado) · [Instalación](#instalación) · [Uso](#uso) · [Configuración](#configuración) · [Estructura](#estructura-del-repositorio) · [Publicación](#publicación) · [Solución de problemas](#solución-de-problemas) · [Sobre el autor](#sobre-el-autor) · [Licencia](#licencia)
+**Contenido de este documento:** [El libro](#el-libro) · [Estado](#estado) · [Instalación](#instalación) · [Uso](#uso) · [Configuración](#configuración) · [Estructura](#estructura-del-repositorio) · [Publicación](#publicación) · [Sobre el autor](#sobre-el-autor) · [Licencia](#licencia)
 
 ---
 
@@ -112,7 +112,7 @@ Las reglas de escritura están en [`content/instrucciones.md`](content/instrucci
 
 ## Publicación
 
-GitHub Pages publica desde la rama `main`, carpeta `/docs`, sin paso de compilación en el servidor: lo que se publica es lo que se generó en el computador. Por eso el commit siempre incluye `docs/`, y publicar es hacer `git push`. Paso a paso general: [publicar en GitHub Pages](https://github.com/pewma-ai/chillka/blob/main/docs/publicar-en-github-pages.md).
+GitHub Pages publica desde la rama `main`, carpeta `/docs`, sin paso de compilación en el servidor: lo que se publica es lo que se generó en el computador. Por eso el commit siempre incluye `docs/`, y publicar es hacer `git push`. Paso a paso general y solución de problemas: [publicar en GitHub Pages](https://github.com/pewma-ai/chillka/blob/main/docs/publicar-en-github-pages.md).
 
 ### Configurar GitHub Pages (una sola vez)
 
@@ -145,20 +145,6 @@ La dirección resultante es `https://<usuario>.github.io/<repositorio>/` y tiene
 - **Tiempo:** normalmente menos de un minuto; ocasionalmente varios minutos. Mientras tanto el sitio sigue sirviendo la versión anterior.
 - **Estado del despliegue:** `gh api repos/jpgil/1000-versos-por-roberto/pages/builds/latest --jq .status`.
 - **La dirección no puede cambiar** una vez impresa en el QR: renombrar el repositorio, cambiar la cuenta o desactivar Pages la rompe.
-
-## Solución de problemas
-
-| Síntoma | Causa y solución |
-| --- | --- |
-| «No se pudo generar el PDF» o «el QR» | Falta `uv`: instalarlo (`brew install uv`) o compilar con `npm run build:rapido`. El libro web y el EPUB se generan igual. |
-| `chillka: command not found` o el build no encuentra chillka | Falta instalar las dependencias: `npm install`. |
-| Aviso «`verso` menciona … pero el libro no tiene un capítulo con ese título» | Un título de la lista `verso` u `omitir` no coincide con el de un capítulo: copiar el título exacto del manuscrito. |
-| El commit se detiene en el hook | La compilación falló: leer el error que muestra. Para saltarlo una vez, `git commit --no-verify`. |
-| El hook no corre | No está activado en este equipo: `git config core.hooksPath .githooks`. |
-| `docs/` cambia sin que haya tocado el libro | El build debería ser reproducible; revisar que `fecha` esté en `content/libro.md`. |
-| Tras hacer push, el sitio no cambia | Esperar el despliegue (ver «Cada publicación»). Si cambió la fuente de Pages, pedir un build a mano. |
-| El sitio da 404 tras mover o crear Pages | Falta el primer despliegue: `gh api -X POST repos/jpgil/1000-versos-por-roberto/pages/builds`. |
-| El libro se ve sin hojas que se doblan | No hay conexión: la animación se carga desde un CDN. El texto se lee igual. |
 
 ## Sobre el autor
 
