@@ -3,6 +3,7 @@ titulo: 1000 versos por Roberto
 antetitulo: Libro homenaje
 subtitulo: Poesía criolla, sonetos y cuentos
 pie: Paranal · 2026
+portada: content/portada.jpg
 idioma: es
 url: https://jpgil.github.io/1000-versos-por-roberto/
 titular: Juan Pablo Gil

@@ -98,9 +98,9 @@ Las reglas de escritura están en [`content/instrucciones.md`](content/instrucci
 
 | Ruta | Rol |
 | --- | --- |
-| `content/` | Lo que se escribe: manuscrito e instrucciones. |
+| `content/` | Lo que se escribe: manuscrito, instrucciones y la imagen de portada (`portada.jpg`, propiedad `portada` del front matter). |
 | `chillka.yml` | Configuración del libro. |
-| `package.json`, `package-lock.json` | Fijan la versión de chillka (`v0.2.0`). Actualizarla es cambiar la etiqueta y ejecutar `npm install`. |
+| `package.json`, `package-lock.json` | Fijan la versión de chillka (`v0.3.0`). Actualizarla es cambiar la etiqueta y ejecutar `npm install`. |
 | `docs/` | **Generado y publicado.** No se edita a mano. Incluye un `.nojekyll` vacío para que GitHub Pages sirva los archivos tal cual, sin pasarlos por Jekyll. |
 | `.githooks/` | Hook de pre-commit que regenera `docs/`. |
 | `LICENSE.md` | Licencias del libro y de las herramientas. |
