@@ -4,6 +4,7 @@ antetitulo: Libro homenaje
 subtitulo: Poesía criolla, sonetos y cuentos
 pie: Paranal · 2026
 portada: content/portada.jpg
+portada_fondo: "#d1af7f"
 idioma: es
 url: https://jpgil.github.io/1000-versos-por-roberto/
 titular: Juan Pablo Gil
