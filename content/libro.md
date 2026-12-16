@@ -1,5 +1,5 @@
 ---
-titulo: 1000 versos por Roberto
+titulo: Mil versos por Roberto Castillo
 antetitulo: Libro homenaje
 subtitulo: Poesía criolla, sonetos y cuentos
 pie: Paranal · 2026

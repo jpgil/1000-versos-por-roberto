@@ -4,7 +4,7 @@ Este repositorio combina tres tipos de material, cada uno con su licencia.
 
 | Qué | Dónde | Licencia |
 | --- | --- | --- |
-| **El libro** «1000 versos por Roberto»: textos, portada y el libro generado (`content/`, `docs/`) | Todo el contenido literario | [Creative Commons Atribución-NoComercial-SinObraDerivada 4.0 Internacional (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) |
+| **El libro** «Mil versos por Roberto Castillo»: textos, portada y el libro generado (`content/`, `docs/`) | Todo el contenido literario | [Creative Commons Atribución-NoComercial-SinObraDerivada 4.0 Internacional (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) |
 | **El código de [chillka](https://github.com/pewma-ai/chillka)**: compilador, lector, generadores de PDF y EPUB, temas. Vive en su propio repositorio; aquí solo está el lector copiado en `docs/chillka/` | `docs/chillka/` | [Apache License 2.0](docs/chillka/LICENSE) |
 | **La tipografía EB Garamond** (se incrusta en el PDF) | Repositorio de chillka (`fonts/`) | [SIL Open Font License 1.1](https://github.com/pewma-ai/chillka/blob/main/fonts/OFL.txt) |
 

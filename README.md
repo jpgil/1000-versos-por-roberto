@@ -1,4 +1,4 @@
-# 1000 versos por Roberto
+# Mil versos por Roberto Castillo
 
 Libro homenaje de poesía criolla, sonetos y cuentos para **Roberto Castillo**, que se jubila tras casi cuarenta años entre La Silla y Paranal. Lo escriben sus colegas y amigos, con la meta de llegar a **1000 versos**, y se presenta en su despedida el **21 de diciembre de 2026**.
 
