@@ -18,14 +18,14 @@ verso:
   - III - CUECAS
   - IV - EL ESPEJO Y LA ESTRELLA
   - V - BANQUILLO
-  - VII - BRINDIS
-  - VIII - El ROBO DEL TREN
-  - IX - CUECA LARGA DE INSTRUMENTACIÓN
-  - X - La Misa en Paranal
-  - XI - Décimas
-  - XII - Un telescopio en el plato
-  - XIII - Volvieron las Golondrinas (P. Bunout)
-  - XIV - SONETO
+  - VI - BRINDIS
+  - VII - El ROBO DEL TREN
+  - VIII - CUECA LARGA DE INSTRUMENTACIÓN
+  - IX - La Misa en Paranal
+  - X - Décimas
+  - XI - Un telescopio en el plato
+  - XII - Volvieron las Golondrinas (P. Bunout)
+  - XIII - SONETO
 omitir:
   - ÍNDICE
 ---
@@ -42,17 +42,17 @@ omitir:
 - [[#III - CUECAS]]
 - [[#IV - EL ESPEJO Y LA ESTRELLA]]
 - [[#V - BANQUILLO]]
-- [[#VI - CUENTOS]]
-  - Haiku · Estación Loncoche
-- [[#VII - BRINDIS]]
-- [[#VIII - El ROBO DEL TREN]]
-- [[#IX - CUECA LARGA DE INSTRUMENTACIÓN]]
-- [[#X - La Misa en Paranal]]
-- [[#XI - Décimas]]
+- [[#VI - BRINDIS]]
+- [[#VII - El ROBO DEL TREN]]
+- [[#VIII - CUECA LARGA DE INSTRUMENTACIÓN]]
+- [[#IX - La Misa en Paranal]]
+- [[#X - Décimas]]
   - Décima anafórica · Décimas con eco · Décima redoblada
-- [[#XII - Un telescopio en el plato]]
-- [[#XIII - Volvieron las Golondrinas (P. Bunout)]]
-- [[#XIV - SONETO]]
+- [[#XI - Un telescopio en el plato]]
+- [[#XII - Volvieron las Golondrinas (P. Bunout)]]
+- [[#XIII - SONETO]]
+- [[#Apéndice - Cuentos]]
+  - Haiku · Estación Loncoche
 - [[#Colaboradores]]
 
 ## INTRODUCCIÓN
@@ -583,69 +583,7 @@ le digo que a este tarrito
 "toavía" le queda manjar
 
 
-## VI - CUENTOS
-
-**HAIKU**
-*(mención honrosa en "ESO in 100 words 2026")*
-
-A Roberto le encantaban los Haiku, poemas japoneses que en
-tres líneas lograban capturar un momento por efímero que
-fuera. Y por eso a nadie le extrañó cuando pidió codificar
-uno de Borges para alguna de las pruebas de rutina.
-
-—¿Podemos usar los láser de GRAVITY para esto?
-
-—¿Y por qué no? Quién se va a enterar.
-
-Mucho, mucho después, en un lugar de antaño conocido como
-Sagitario A*, el lingüista jefe publicaba las palabras de
-un destello recibido alrededor de los 589nm desde una
-región ahora sin vida, "STRC PRST SKRZ KRK" que en
-lenguaje Humano dice:
-
-*¿Es un imperio*
-*esa luz que se apaga*
-*o una luciérnaga?*
-
-
-**ESTACION LONCOCHE**
-
-El hombre levantó tranquilamente la vista mirando al joven
-enjuto, nervioso y de casco blanco, llegar corriendo hacia él.
-
-—Buenas tardes —dijo jadeando—. Busco el tendido
-ferroviario que llegaba a la estación de Loncoche.
-
-—¿Los rieles? Ahí están, al lado del canelo, debajo del
-Rehue —respondió el hombre, impasible, sin dejar de clavar
-las estacas del cerco.
-
-—Pero… ¿construyeron un Rehue por donde pasará el TGV del
-Sur? ¿Quién, cuándo?
-
-—Acá en la comunidad porque faltaba uno. El fierro aguanta
-y ya son hartos años que no hay tren por acá. El de los
-poetas no más.
-
-El joven sonrió condescendiente y dijo:
-
-—Creo que se equivoca, no hay trenes desde la pandemia del
-2020.
-
-—Así no más es. Aparece cuando llueve, dicen que ahí
-llegan los poetas y se juntan en un vagón a hacer sus
-cosas y a hablar y a jugar dominó. Cuesta verlos pero la
-ñaña dice que conoció a varios, estaban don Neftalí, don
-Jorge (Teillier creo que era), el Eliucura que por aquí
-cerca todavía tiene familia. Contaba que un tren inmóvil
-bajo la lluvia los ponía tristes pero, sepa usté por qué,
-igual les gustaba, por eso prendían la caldera aunque no
-avanzaran. Si se llevan los rieles supongo que se juntarán
-en otra parte, no sé. Fíjese, anoche llovió y todavía hay
-olor a carbón... 
-¿Está llorando? Jeje, parece que es malo pal humo.
-
-## VII - BRINDIS
+## VI - BRINDIS
 *(Donde corresponde, reescritura en brindis de saludos reales en el libro de despedidas)*
 
 1
@@ -768,8 +706,19 @@ pero no del corazón
 
 10 - *(de parte de Antonio Manescau)*
 
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
 
-## VIII - El ROBO DEL TREN
+
+## VII - El ROBO DEL TREN
 *(Forma "Romance")*
 
 Una noche en Paranal
@@ -840,7 +789,7 @@ si el trencito le robaron
 fue por ser tan carbonero.
 
 
-## IX - CUECA LARGA DE INSTRUMENTACIÓN
+## VIII - CUECA LARGA DE INSTRUMENTACIÓN
 
 En este grupo variopinto
 Andan todo el día contentos
@@ -955,47 +904,139 @@ tenía mano
 Tito enfría con leña
 la criogenia.
 
-## X - La Misa en Paranal
-*(Verso encuartetado con "Bendita sea tu pureza" — por completar con lo ocurrido en la misa en décimas del jueves 17 de diciembre en la capilla de Paranal)*
+## IX - La Misa en Paranal
+*(Décima glosada con lo ocurrido en la misa a lo poeta del jueves 17 de diciembre, 2026, en la capilla de Paranal)*
 
 BENDITA SEA TU PUREZA
 Y ETERNAMENTE LO SEA
 PUES TODO UN DIOS SE RECREA
 EN TAN GRACIOSA BELLEZA
+A TI, CELESTIAL PRINCESA
+VIRGEN SAGRADA MARÍA
+YO TE OFREZCO EN ESTE DÍA
+ALMA, VIDA Y CORAZÓN
+MÍRAME CON COMPASIÓN
+NO ME DEJES, MADRE MÍA
 
 
-
+*(Juan Pablo Gil)*
+...
 un humilde telescopio
-
+...
+...
+...
+...
 acercó la cabeza
 después que lo construyó
 y al ver el cielo exclamó
 BENDITA SEA TU PUREZA
 
-
+...
+...
+...
+...
+...
+...
+...
+...
 con perfecta curvatura
 Y ETERNAMENTE LO SEA
 
+...
+...
+...
+...
+...
+...
+...
+...
 debe ser muy especial
 PUES TODO UN DIOS SE RECREA
 
-y la estrella apareció
+*(Ruth Barrales)*
+...
+...
+...
+...
+...
+...
+...
+...
+...
 EN TAN GRACIOSA BELLEZA
 
+...
+...
+...
+...
+...
+...
+...
+...
+...
+A TI, CELESTIAL PRINCESA
 
-Se ordena la despedida
-2
-3
-4
-5
-6
-BENDITA SEA TU PUREZA
-Y ETERNAMENTE LO SEA
-PUES TODO UN DIOS SE RECREA
-EN TAN GRACIOSA BELLEZA
+...
+...
+...
+...
+...
+...
+...
+...
+...
+VIRGEN SAGRADA MARÍA
+
+*(Padre Oscar Zamora)*
+...
+...
+...
+...
+...
+...
+...
+...
+...
+YO TE OFREZCO EN ESTE DÍA
+
+...
+...
+...
+...
+...
+...
+...
+...
+...
+ALMA, VIDA Y CORAZÓN
+
+...
+...
+...
+...
+...
+...
+...
+...
+...
+MÍRAME CON COMPASIÓN
+
+*(A tres razones)*
+
+... JP
+... JP
+... Oscar
+... Oscar
+... JP
+... JP
+... Ruth
+... Ruth
+... Oscar
+NO ME DEJES, MADRE MÍA
 
 
-## XI - Décimas
+
+## X - Décimas
 
 *(Décima anafórica)*
 
@@ -1047,7 +1088,20 @@ En el andén va sonriendo
 En pos del vaivén corriendo
 Corriendo en pos del vaivén.
 
-## XII - Un telescopio en el plato
+### Décima recortada
+
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+... (7 sonidos)
+
+## XI - Un telescopio en el plato
 *(Décimas encadenadas)*
 
 Nunca tuvo nada propio
@@ -1127,7 +1181,7 @@ pudo ver, con gran fortuna,
 junto a Júpiter sus lunas
 y el anillo de Saturno.
 
-## XIII - Volvieron las Golondrinas (P. Bunout)
+## XII - Volvieron las Golondrinas (P. Bunout)
 *(Versos enviados por Pablo Bunout)*
 
 La vida entre los jardines
@@ -1180,7 +1234,7 @@ Con un Castillo de cuento.
 
 Volvieron las golondrinas...
 
-## XIV - SONETO
+## XIII - SONETO
 
 Fluye el río y en su devenir
 aleja y deja atrás días pasados
@@ -1202,7 +1256,69 @@ y nunca tus sonrisas se terminen.
 
 
 
+## Apéndice - Cuentos
+
+**HAIKU**
+*(mención honrosa en "ESO in 100 words 2026")*
+
+A Roberto le encantaban los Haiku, poemas japoneses que en
+tres líneas lograban capturar un momento por efímero que
+fuera. Y por eso a nadie le extrañó cuando pidió codificar
+uno de Borges para alguna de las pruebas de rutina.
+
+—¿Podemos usar los láser de GRAVITY para esto?
+
+—¿Y por qué no? Quién se va a enterar.
+
+Mucho, mucho después, en un lugar de antaño conocido como
+Sagitario A*, el lingüista jefe publicaba las palabras de
+un destello recibido alrededor de los 589nm desde una
+región ahora sin vida, "STRC PRST SKRZ KRK" que en
+lenguaje Humano dice:
+
+*¿Es un imperio*
+*esa luz que se apaga*
+*o una luciérnaga?*
+
+
+**ESTACION LONCOCHE**
+
+El hombre levantó tranquilamente la vista mirando al joven
+enjuto, nervioso y de casco blanco, llegar corriendo hacia él.
+
+—Buenas tardes —dijo jadeando—. Busco el tendido
+ferroviario que llegaba a la estación de Loncoche.
+
+—¿Los rieles? Ahí están, al lado del canelo, debajo del
+Rehue —respondió el hombre, impasible, sin dejar de clavar
+las estacas del cerco.
+
+—Pero… ¿construyeron un Rehue por donde pasará el TGV del
+Sur? ¿Quién, cuándo?
+
+—Acá en la comunidad porque faltaba uno. El fierro aguanta
+y ya son hartos años que no hay tren por acá. El de los
+poetas no más.
+
+El joven sonrió condescendiente y dijo:
+
+—Creo que se equivoca, no hay trenes desde la pandemia del
+2020.
+
+—Así no más es. Aparece cuando llueve, dicen que ahí
+llegan los poetas y se juntan en un vagón a hacer sus
+cosas y a hablar y a jugar dominó. Cuesta verlos pero la
+ñaña dice que conoció a varios, estaban don Neftalí, don
+Jorge (Teillier creo que era), el Eliucura que por aquí
+cerca todavía tiene familia. Contaba que un tren inmóvil
+bajo la lluvia los ponía tristes pero, sepa usté por qué,
+igual les gustaba, por eso prendían la caldera aunque no
+avanzaran. Si se llevan los rieles supongo que se juntarán
+en otra parte, no sé. Fíjese, anoche llovió y todavía hay
+olor a carbón...
+¿Está llorando? Jeje, parece que es malo pal humo.
+
 ## Colaboradores
 Agradezco a sus amigos y colegas y que me enviaron historias, anécdotas y frases memorables, ellos son fuente inagotable de las historias de Roberto. Los menciono acá sin más orden que el azar y si alguno se me quedó en el tintero, me sabrá perdonar.
 
-Michael Cantzler, Sergio Abadie, Javier Valenzuela, Jorge "Mono" Santana, Pierre Bourget, Maxime Boccas, Andrea Acuña, Guillaume Blanchard, Pablo Bunout, Guillermo Valdés, Aldo Pizarro, Juan Beltrán, Gonzalo Rovere, Leonel Rivas, Antonio Manescau, Rodrigo Parra, Andrés Pino, Iván Muñoz, Luis Caniguante, Rodrigo Huerta, Mario Tapia, Eduardo Garcés, Fernando Salgado, Patricia Guajardo.
+Michael Cantzler, Sergio Abadie, Javier Valenzuela, Jorge "Mono" Santana, Pierre Bourget, Maxime Boccas, Andrea Acuña, Guillaume Blanchard, Pablo Bunout, Guillermo Valdés, Aldo Pizarro, Juan Beltrán, Gonzalo Rovere, Leonel Rivas, Antonio Manescau, Rodrigo Parra, Andrés Pino, Iván Muñoz, Luis Caniguante, Rodrigo Huerta, Mario Tapia, Eduardo Garcés, Fernando Salgado, Patricia Guajardo, Ruth Barrales, Padre Oscar Zamora Umaña.
