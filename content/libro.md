@@ -46,7 +46,7 @@ omitir:
 - [[#VIII - El ROBO DEL TREN]]
 - [[#IX - CUECA LARGA DE INSTRUMENTACIÓN]]
 - [[#X - Décimas]]
-  - La Misa en Paranal · Décima anafórica
+  - La Misa en Paranal · Décima anafórica · Décimas con eco · Décima redoblada · Décimas encadenadas
 - [[#XI - Volvieron las Golondrinas (P. Bunout)]]
 - [[#XII - SONETO]]
 - [[#Colaboradores]]
@@ -1005,6 +1005,122 @@ EN TAN GRACIOSA BELLEZA
 ¿Quién alegra las reuniones?
 ¿Quién es uno entre millones?
 Quién será... más que Roberto.
+
+### Décimas con eco
+
+Autodidacta, ROBERTO
+ROBERTO quiso PULIR
+PULIR su espejo y SENTIR
+SENTIR que era un gran EXPERTO.
+EXPERTO era, y DESPIERTO
+DESPIERTO con tacto FINO
+FINO hizo el CRISTALINO
+CRISTALINO que se VEA
+SE VEA pulir con BREA
+BREA robada al CAMINO.
+
+Trabajaba y se DECÍA
+SE DECÍA NO ME ASUSTA,
+NO ME ASUSTA pues ME GUSTA
+ME GUSTA la ASTRONOMÍA
+ASTRONOMÍA y PORFÍA
+PORFÍA en pos de su SUEÑO
+SUEÑO en el que puso EMPEÑO
+EMPEÑO con que TRABAJÓ
+TRABAJÓ tanto y GANÓ
+GANÓ al final el SUREÑO
+
+### Décima redoblada
+
+Chiguayante y Concepción
+Concepción y Chiguayante
+Impresión tan fascinante
+Tan fascinante impresión
+Un tren hay en la estación
+En la estación hay un tren
+Va sonriendo en el andén
+En el andén va sonriendo
+En pos del vaivén corriendo
+Corriendo en pos del vaivén.
+
+### Décimas encadenadas: Un telescopio en el plato
+
+Nunca tuvo nada propio
+desde su más tierna infancia
+pero con tino y constancia
+de invenciones hizo acopio
+Fabricó su telescopio
+en un rincón de la alcoba
+y una lágrima le roba
+cuando recuerda en la orilla
+apoyado en una silla
+EL PALO DE ALGUNA DE ESCOBA
+
+EL PALO DE ALGUNA DE ESCOBA
+y un listón atravesado
+en ellos iba apoyado
+un espejo que corcova
+El que quiere siempre innova
+cuando le sobra destreza
+pero miró con tristeza,
+la estrella se deformaba,
+descubrió que funcionaba
+ACERCANDO LA CABEZA
+
+ACERCANDO LA CABEZA
+inclinada hacia su hombro
+contemplando con asombro
+que la imagen se endereza.
+Siempre tuvo la certeza
+de tener tiempos mejores
+pero oía de sus mayores
+cuando plata iba a pedir
+que le solían decir
+NO HAY PLATA PA SOÑADORES
+
+NO HAY PLATA PA SOÑADORES
+mas veía a cada rato
+un telescopio en el plato
+de todos los comedores.
+Aguantando sinsabores
+emprendió otro desafío.
+A pesar que hacía frío
+y sabiendo que era impropio
+instaló su telescopio
+EN UN HOYO JUNTO AL RÍO
+
+EN UN HOYO JUNTO AL RÍO
+ajustó, cosa más fina,
+una lente con cuerina
+para mirar al vacío.
+Pero cerca había un desvío
+con la casa de un pelmazo,
+y de pronto oyó un portazo
+después, una maldición,
+y como a cualquier ladrón
+LO CORRIERON A BALAZOS
+
+LO CORRIERON A BALAZOS
+y arrancaba con premura,
+terminaba su aventura
+recogiendo los pedazos.
+A buscar algún retazo
+otra vez se fue en carreta,
+pero antes de la meta
+vio que alguien lo observaba
+y una dama señalaba
+ESE TUBO EN LA MALETA.
+
+ESE TUBO EN LA MALETA
+fue justo lo que faltaba
+para poder ver sin traba
+hasta el brillo de un cometa.
+Con su máquina completa
+este joven taciturno
+en un entorno nocturno
+pudo ver, con gran fortuna,
+junto a Júpiter sus lunas
+y el anillo de Saturno.
 
 ## XI - Volvieron las Golondrinas (P. Bunout)
 *(Versos enviados por Pablo Bunout)*
