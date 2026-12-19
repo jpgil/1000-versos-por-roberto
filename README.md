@@ -13,7 +13,7 @@ Libro homenaje de poesía criolla, sonetos y cuentos para **Roberto Castillo**, 
 | | |
 | --- | --- |
 | **Contenido** | Introducción, 11 capítulos de poesía y cuentos, y un cierre con los colaboradores. Sextillas, cuecas, décimas, un romance, un banquillo, un diálogo entre el espejo y la estrella, sonetos y cuentos breves. |
-| **Recuento** | 715 de 1000 versos (674 en poemas y 41 líneas en cuentos). |
+| **Recuento** | 925 de 1000 versos en poemas (faltan 75). Las líneas de los cuentos no cuentan como versos. |
 | **En pantalla** | Hojas que se doblan al pasar. En laptop, doble hoja; en celular, una hoja que se cambia tocando el lado derecho o izquierdo, o con las flechas. Tamaño de letra ajustable (botón Aa). |
 | **Para llevar** | PDF A5 listo para imprimir y EPUB para Kindle y otros lectores. Los enlaces están en la última página del libro, junto al código QR. |
 | **Código QR** | `docs/qr.svg` (vectorial, para el cuadro impreso) y `docs/qr.png`. |
@@ -24,7 +24,7 @@ Libro homenaje de poesía criolla, sonetos y cuentos para **Roberto Castillo**, 
 - **Publicado:** libro web, PDF, EPUB y QR en GitHub Pages (rama `main`, carpeta `/docs`).
 - **Verificado por el autor:** impresión en papel, celular físico, EPUB en un lector y escaneo del QR.
 - **Requiere internet:** la animación de hojas (CDN jsDelivr) y la tipografía del tema (Google Fonts). Decisión aceptada: sin conexión, el libro se lee en modo texto.
-- **Pendiente:** terminar el libro. Faltan 285 versos para los 1000.
+- **Pendiente:** terminar el libro. Faltan 75 versos para los 1000.
 
 ---
 

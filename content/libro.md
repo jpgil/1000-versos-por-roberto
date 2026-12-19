@@ -28,8 +28,8 @@ omitir:
   - ÍNDICE
 ---
 > [!success] Meta
-> Mil versos repartidos en diversas obras. Se cuentan los versos y las líneas de los cuentos, no títulos ni aclaraciones en paréntesis.
-> Recuento actual: 739 versos en poemas + 41 líneas en cuentos = **780 versos** en total (faltan 220).
+> Mil versos repartidos en diversas obras. Se cuentan solo los versos de los poemas: las líneas de los cuentos no son versos, y tampoco los títulos ni las aclaraciones en paréntesis.
+> Recuento actual: **925 versos** en poemas (faltan 75). De ellos, 821 escritos y 104 pendientes.
 
 ## ÍNDICE
 
