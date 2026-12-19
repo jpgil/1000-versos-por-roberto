@@ -21,10 +21,11 @@ verso:
   - VII - BRINDIS
   - VIII - El ROBO DEL TREN
   - IX - CUECA LARGA DE INSTRUMENTACIÓN
-  - X - Décimas
-  - XI - Un telescopio en el plato
-  - XII - Volvieron las Golondrinas (P. Bunout)
-  - XIII - SONETO
+  - X - La Misa en Paranal
+  - XI - Décimas
+  - XII - Un telescopio en el plato
+  - XIII - Volvieron las Golondrinas (P. Bunout)
+  - XIV - SONETO
 omitir:
   - ÍNDICE
 ---
@@ -46,11 +47,12 @@ omitir:
 - [[#VII - BRINDIS]]
 - [[#VIII - El ROBO DEL TREN]]
 - [[#IX - CUECA LARGA DE INSTRUMENTACIÓN]]
-- [[#X - Décimas]]
-  - La Misa en Paranal · Décima anafórica · Décimas con eco · Décima redoblada
-- [[#XI - Un telescopio en el plato]]
-- [[#XII - Volvieron las Golondrinas (P. Bunout)]]
-- [[#XIII - SONETO]]
+- [[#X - La Misa en Paranal]]
+- [[#XI - Décimas]]
+  - Décima anafórica · Décimas con eco · Décima redoblada
+- [[#XII - Un telescopio en el plato]]
+- [[#XIII - Volvieron las Golondrinas (P. Bunout)]]
+- [[#XIV - SONETO]]
 - [[#Colaboradores]]
 
 ## INTRODUCCIÓN
@@ -953,9 +955,7 @@ tenía mano
 Tito enfría con leña
 la criogenia.
 
-## X - Décimas
-
-### La Misa en Paranal
+## X - La Misa en Paranal
 *(Verso encuartetado con "Bendita sea tu pureza" — por completar con lo ocurrido en la misa en décimas del jueves 17 de diciembre en la capilla de Paranal)*
 
 BENDITA SEA TU PUREZA
@@ -994,6 +994,8 @@ Y ETERNAMENTE LO SEA
 PUES TODO UN DIOS SE RECREA
 EN TAN GRACIOSA BELLEZA
 
+
+## XI - Décimas
 
 *(Décima anafórica)*
 
@@ -1045,7 +1047,7 @@ En el andén va sonriendo
 En pos del vaivén corriendo
 Corriendo en pos del vaivén.
 
-## XI - Un telescopio en el plato
+## XII - Un telescopio en el plato
 *(Décimas encadenadas)*
 
 Nunca tuvo nada propio
@@ -1125,7 +1127,7 @@ pudo ver, con gran fortuna,
 junto a Júpiter sus lunas
 y el anillo de Saturno.
 
-## XII - Volvieron las Golondrinas (P. Bunout)
+## XIII - Volvieron las Golondrinas (P. Bunout)
 *(Versos enviados por Pablo Bunout)*
 
 La vida entre los jardines
@@ -1178,7 +1180,7 @@ Con un Castillo de cuento.
 
 Volvieron las golondrinas...
 
-## XIII - SONETO
+## XIV - SONETO
 
 Fluye el río y en su devenir
 aleja y deja atrás días pasados
