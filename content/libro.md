@@ -22,8 +22,9 @@ verso:
   - VIII - El ROBO DEL TREN
   - IX - CUECA LARGA DE INSTRUMENTACIÓN
   - X - Décimas
-  - XI - Volvieron las Golondrinas (P. Bunout)
-  - XII - SONETO
+  - XI - Un telescopio en el plato
+  - XII - Volvieron las Golondrinas (P. Bunout)
+  - XIII - SONETO
 omitir:
   - ÍNDICE
 ---
@@ -46,9 +47,10 @@ omitir:
 - [[#VIII - El ROBO DEL TREN]]
 - [[#IX - CUECA LARGA DE INSTRUMENTACIÓN]]
 - [[#X - Décimas]]
-  - La Misa en Paranal · Décima anafórica · Décimas con eco · Décima redoblada · Décimas encadenadas
-- [[#XI - Volvieron las Golondrinas (P. Bunout)]]
-- [[#XII - SONETO]]
+  - La Misa en Paranal · Décima anafórica · Décimas con eco · Décima redoblada
+- [[#XI - Un telescopio en el plato]]
+- [[#XII - Volvieron las Golondrinas (P. Bunout)]]
+- [[#XIII - SONETO]]
 - [[#Colaboradores]]
 
 ## INTRODUCCIÓN
@@ -1043,7 +1045,8 @@ En el andén va sonriendo
 En pos del vaivén corriendo
 Corriendo en pos del vaivén.
 
-### Décimas encadenadas: Un telescopio en el plato
+## XI - Un telescopio en el plato
+*(Décimas encadenadas)*
 
 Nunca tuvo nada propio
 desde su más tierna infancia
@@ -1122,7 +1125,7 @@ pudo ver, con gran fortuna,
 junto a Júpiter sus lunas
 y el anillo de Saturno.
 
-## XI - Volvieron las Golondrinas (P. Bunout)
+## XII - Volvieron las Golondrinas (P. Bunout)
 *(Versos enviados por Pablo Bunout)*
 
 La vida entre los jardines
@@ -1175,7 +1178,7 @@ Con un Castillo de cuento.
 
 Volvieron las golondrinas...
 
-## XII - SONETO
+## XIII - SONETO
 
 Fluye el río y en su devenir
 aleja y deja atrás días pasados
