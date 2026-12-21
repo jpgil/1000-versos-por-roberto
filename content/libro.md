@@ -8,7 +8,7 @@ portada_fondo: "#d1af7f"
 idioma: es
 url: https://jpgil.github.io/1000-versos-por-roberto/
 titular: Juan Pablo Gil
-fecha: 2026-12-14
+fecha: 2026-12-21
 licencia: CC BY-NC-ND 4.0
 licencia_url: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es
 descripcion: Libro homenaje a Roberto Castillo, jubilado de Paranal: poesía criolla, sonetos, cuecas, décimas y cuentos.
@@ -31,7 +31,7 @@ omitir:
 ---
 > [!success] Meta
 > Mil versos repartidos en diversas obras. Se cuentan solo los versos de los poemas: las líneas de los cuentos no son versos, y tampoco los títulos ni las aclaraciones en paréntesis.
-> Recuento actual: **925 versos** en poemas (faltan 75). De ellos, 821 escritos y 104 pendientes.
+> Recuento actual: **1003 versos** en poemas (meta superada en 3). De ellos, 949 escritos y 54 pendientes (el encuartetado de Ruth Barrales).
 
 ## ÍNDICE
 
@@ -47,7 +47,7 @@ omitir:
 - [[#VIII - CUECA LARGA DE INSTRUMENTACIÓN]]
 - [[#IX - La Misa en Paranal]]
 - [[#X - Décimas]]
-  - Décima anafórica · Décimas con eco · Décima redoblada
+  - Décima anafórica · Décimas con eco · Décima redoblada · Décima recortada · Ovillejo
 - [[#XI - Un telescopio en el plato]]
 - [[#XII - Volvieron las Golondrinas (P. Bunout)]]
 - [[#XIII - SONETO]]
@@ -706,16 +706,16 @@ pero no del corazón
 
 10 - *(de parte de Antonio Manescau)*
 
-...
-...
-...
-...
-...
-...
-...
-...
-...
-...
+Brindo y levanto la ceja
+porque yo me enternecí
+la primera vez que oí
+su dichosa palabreja.
+Si es que hay una moraleja
+aquí nadie me la explica,
+aún no sé cuándo se aplica
+"abrazo apiriguachado"
+y por mucho que estudiado
+¡yo no sé que significa!
 
 
 ## VII - El ROBO DEL TREN
@@ -905,7 +905,7 @@ Tito enfría con leña
 la criogenia.
 
 ## IX - La Misa en Paranal
-*(Décima glosada con lo ocurrido en la misa a lo poeta del jueves 17 de diciembre, 2026, en la capilla de Paranal)*
+*(Décima glosada a tres manos. Con lo ocurrido en la misa a lo poeta del jueves 17 de diciembre, 2026, en la capilla de Paranal)*
 
 BENDITA SEA TU PUREZA
 Y ETERNAMENTE LO SEA
@@ -920,118 +920,121 @@ NO ME DEJES, MADRE MÍA
 
 
 *(Juan Pablo Gil)*
-...
-un humilde telescopio
-...
-...
-...
-...
-acercó la cabeza
-después que lo construyó
-y al ver el cielo exclamó
-BENDITA SEA TU PUREZA
 
-...
-...
-...
-...
-...
-...
-...
-...
-con perfecta curvatura
-Y ETERNAMENTE LO SEA
+Un día de cielo abierto
+después del atardecer
+nació la idea de hacer
+una misa y un concierto.
+Tan devoto era Roberto
+que lo aceptó con presteza
+y dijo con agudeza
+"si en la capilla cabemos
+a ti, Virgen, celebremos,
+BENDITA SEA TU PUREZA"
 
-...
-...
-...
-...
-...
-...
-...
-...
-debe ser muy especial
+Conseguimos sin demora
+los permisos principales
+llamamos a Ruth Barrales
+y al curita Oscar Zamora.
+Dijeron "¡En buena hora!,
+que asista todo el que crea,
+que hasta en los astros se vea
+esta misa consagrada
+siempre será recordada
+Y ETERNAMENTE LO SEA"
+
+Cuando improvisa, Ruth brilla,
+sus versos siempre se esmeran
+por eso la consideran
+patrimonio de Placilla.
+Y para más maravilla
+Oscar Zamora versea
+con guitarra en su platea
+pues es un buen payador
+y lo hace con amor
 PUES TODO UN DIOS SE RECREA
 
 *(Ruth Barrales)*
-...
-...
-...
-...
-...
-...
-...
-...
-...
+
+Tengo listo el equipaje
+y ya partí al Paranal,
+llevo un alma musical
+y mil versos en mi viaje.
+Por Roberto que es el paje
+aquí saco mi destreza
+de la rima la pureza
+por la madre de Jesús
+pues su vientre dio la luz
 EN TAN GRACIOSA BELLEZA
 
-...
-...
-...
-...
-...
-...
-...
-...
-...
-A TI, CELESTIAL PRINCESA
+La belleza que estremece
+la mente y el corazón
+que adorna con la razón
+ese campo que se mece.
+Con lucidez que enternece
+las fibras de la nobleza
+que se afincó con presteza
+en el alma de Roberto
+y que es un potente injerto
+A TI CELESTIAL PRINCESA
 
-...
-...
-...
-...
-...
-...
-...
-...
-...
+Aquí, Óscar, Juan Pablo y Ruth
+con un verso muy sencillo
+para Roberto Castillo
+con la fuerza del mamut
+Hacen leíble su debut
+para dar gran alegría
+con canto y con poesía
+a quienes quieran leer
+también para ti mujer
 VIRGEN SAGRADA MARÍA
 
 *(Padre Oscar Zamora)*
-...
-...
-...
-...
-...
-...
-...
-...
-...
+
+Me pareció muy extraño,
+tan tremenda invitación,
+mas Dios en toda ocasión,
+Te espera con su rebaño.
+Siendo yo el mas uraño,
+entre tanta cofradía
+me animé y con alegría
+compartir mi santo oficio
+y dije "mi sacrificio"
 YO TE OFREZCO EN ESTE DÍA
 
-...
-...
-...
-...
-...
-...
-...
-...
-...
+Celebramos una misa
+entre criollos y extranjeros,
+con los cantos más sinceros,
+con devoción y sin prisa.
+Con lágrimas con sonrisa,
+con grata presentación,
+Gracias a la invitación
+que pudimos ofrecer
+entre el hombre y la mujer,
 ALMA, VIDA Y CORAZÓN
 
-...
-...
-...
-...
-...
-...
-...
-...
-...
+Muy hermoso lo vivido
+gracias a la astronomía,
+vi el cielo y su armonía
+y sostuvo lo creído.
+Bajé aún más convencido
+de cumplir con mi misión,
+de ser siempre bendición
+no importa cual sea la rueda,
+Señor para que yo pueda
 MÍRAME CON COMPASIÓN
 
-*(A tres razones)*
+*(A tres razones: Juan Pablo, Oscar, Ruth)*
 
-... JP
-... JP
-... Oscar
-... Oscar
-... JP
-... JP
-... Ruth
-... Ruth
-... Oscar
+La despedida se ordena
+de esta historia singular
+fue muy hermoso encontrar
+en la altura gente buena.
+Con una versada amena
+sembramos la poesía
+Para volver otro día
+conservémonos de pie,
+que nos cobije la fe
 NO ME DEJES, MADRE MÍA
 
 
@@ -1090,16 +1093,32 @@ Corriendo en pos del vaivén.
 
 ### Décima recortada
 
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
-... (7 sonidos)
+Sin pedir ningun permi
+se le ocurrió en buena ho
+armarse su telesco
+con la copa de su ti
+Aunque era cristal fi
+al fin tenía un jugue
+que lo montó con esme
+lo alineó con el espe
+y lo sacaba de no
+para mirar hacia el cie
+
+### Ovillejo
+
+¿Quién resuelve los entuertos?
+*Roberto*
+
+¿Por qué deja sin resuello?
+*Es un bello*
+
+¿Y quién plancha con la mano?
+*Humano*
+
+Elegante, bueno y sano
+con enorme corazón
+y le dicen con razón
+*Roberto, es un bello humano*
 
 ## XI - Un telescopio en el plato
 *(Décimas encadenadas)*
