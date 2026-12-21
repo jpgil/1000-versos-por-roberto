@@ -22,8 +22,8 @@ verso:
   - VII - El ROBO DEL TREN
   - VIII - CUECA LARGA DE INSTRUMENTACIÓN
   - IX - La Misa en Paranal
-  - X - Décimas
-  - XI - Un telescopio en el plato
+  - X - Formas poéticas
+  - XI - Entrevista a Roberto
   - XII - Volvieron las Golondrinas (P. Bunout)
   - XIII - SONETO
 omitir:
@@ -46,9 +46,9 @@ omitir:
 - [[#VII - El ROBO DEL TREN]]
 - [[#VIII - CUECA LARGA DE INSTRUMENTACIÓN]]
 - [[#IX - La Misa en Paranal]]
-- [[#X - Décimas]]
-  - Décima anafórica · Décimas con eco · Décima redoblada · Décima recortada · Ovillejo
-- [[#XI - Un telescopio en el plato]]
+- [[#X - Formas poéticas]]
+  - 1 Anafórica · 2 Con eco · 3 Redoblada · 4 Recortada · 5 Ovillejo · 6 Décima encuartetada
+- [[#XI - Entrevista a Roberto]]
 - [[#XII - Volvieron las Golondrinas (P. Bunout)]]
 - [[#XIII - SONETO]]
 - [[#Apéndice - Cuentos]]
@@ -448,6 +448,27 @@ por despistado
 
 La sonrisa galante
 en Chiguayante.
+
+
+**5 - FONDA DE ROBERTO**
+
+Todos bailan en la fonda
+De Robertito Castillo
+Bailan los momios los rojos
+Y bailan los amarillos
+
+Que suban las parejas
+A la tarima
+Bailen los jubilados
+Bailen las primas
+
+Bailen las primas sí
+Flacas y esbeltas
+Agiten los pañuelos
+Den media vuelta
+
+Baila el Tito y agita
+La cornetita
 
 ## IV - EL ESPEJO Y LA ESTRELLA
 *(Personificación, juego de payadores)*
@@ -919,7 +940,7 @@ MÍRAME CON COMPASIÓN
 NO ME DEJES, MADRE MÍA
 
 
-*(Juan Pablo Gil)*
+1 - *Juan Pablo Gil:*
 
 Un día de cielo abierto
 después del atardecer
@@ -954,7 +975,7 @@ pues es un buen payador
 y lo hace con amor
 PUES TODO UN DIOS SE RECREA
 
-*(Ruth Barrales)*
+2 - *Ruth Barrales:*
 
 Tengo listo el equipaje
 y ya partí al Paranal,
@@ -989,7 +1010,7 @@ a quienes quieran leer
 también para ti mujer
 VIRGEN SAGRADA MARÍA
 
-*(Padre Oscar Zamora)*
+3 - *Padre Oscar Zamora*
 
 Me pareció muy extraño,
 tan tremenda invitación,
@@ -1024,7 +1045,7 @@ no importa cual sea la rueda,
 Señor para que yo pueda
 MÍRAME CON COMPASIÓN
 
-*(A tres razones: Juan Pablo, Oscar, Ruth)*
+4 - *A tres razones (Juan Pablo, Oscar, Ruth)*
 
 La despedida se ordena
 de esta historia singular
@@ -1039,7 +1060,8 @@ NO ME DEJES, MADRE MÍA
 
 
 
-## X - Décimas
+## X - Formas poéticas
+*(Tipos de construcciones usadas por payadores chilenos)*
 
 *(Décima anafórica)*
 
@@ -1093,7 +1115,7 @@ Corriendo en pos del vaivén.
 
 ### Décima recortada
 
-Sin pedir ningun permi
+Sin pedir ningún permi
 se le ocurrió en buena ho
 armarse su telesco
 con la copa de su ti
@@ -1120,8 +1142,8 @@ con enorme corazón
 y le dicen con razón
 *Roberto, es un bello humano*
 
-## XI - Un telescopio en el plato
-*(Décimas encadenadas)*
+## XI - Entrevista a Roberto
+*(Décimas encadenadas, a partir de una entrevista a Roberto Castillo)*
 
 Nunca tuvo nada propio
 desde su más tierna infancia
@@ -1248,7 +1270,7 @@ Su jardín aun florecía
 No marchitó con el tiempo
 Pues Robertito sabía
 Sembrar de alegría el huerto
-La vida el respondía
+La vida le respondía
 Con un Castillo de cuento.
 
 Volvieron las golondrinas...
