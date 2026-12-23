@@ -730,9 +730,9 @@ su dichosa palabreja.
 Si es que hay una moraleja
 aquí nadie me la explica,
 aún no sé cuándo se aplica
-"abrazo apiriguachado"
+abrazo "apiriguachado"
 y por mucho que he estudiado
-¡yo no sé que significa!
+¡aún no sé qué significa!
 
 ## VII - El robo del tren
 *(Forma "Romance")*
