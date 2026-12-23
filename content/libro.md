@@ -11,7 +11,7 @@ titular: Juan Pablo Gil
 fecha: 2026-12-21
 licencia: CC BY-NC-ND 4.0
 licencia_url: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es
-descripcion: Libro homenaje a Roberto Castillo, jubilado de Paranal: poesía criolla, sonetos, cuecas, décimas y cuentos.
+descripcion: "Libro homenaje a Roberto Castillo, jubilado de Paranal: poesía criolla, sonetos, cuecas, décimas y cuentos."
 verso:
   - I - SONETO
   - II - BIOGRAFÍA NO OFICIAL
@@ -54,11 +54,11 @@ omitir:
 
 ## Introducción
 
-Este cuaderno reúne versos y cuentos para despedir a Roberto Castillo en su jubilación, este 2026, tras casi cuarenta años entre La Silla, el *site testing* y Paranal. Quienes compartimos turnos con él sabemos que su paso por el cerro vive tanto en la criogenia y la instrumentación como en los llamados por radio, las sobremesas del grupo, las risas de pasillo y esa forma suya de aparecer justo cuando hacía falta.
+Este libro reúne versos y cuentos para despedir a Roberto Castillo en su jubilación, este 2026, tras casi cuarenta años entre La Silla, el *site testing* y Paranal. Quienes compartimos turnos con él sabemos que su paso por el cerro vive tanto en la criogenia y la instrumentación como en los llamados por radio, las sobremesas del grupo, los encuentros de pasillo y esa forma suya de aparecer tan propia y característica.
 
-Para contar su historia elegí formas tradicionales de la poesía criolla, habituales en encuentros de payadores, celebraciones de campo y tertulias de canto a lo humano. Aquí conviven sextillas, cuecas, brindis en décimas, un romance, el banquillo y el diálogo entre el espejo y la estrella, junto a sonetos y cuentos breves heredados de las veladas alrededor del fuego. Cada molde guarda con humor y cariño lo que sus colegas y amigos quisieron recordar: los viajes, los trenes, las mañas de taller y una amistad construida turno a turno en medio del desierto.
+Para contar su historia elegí formas tradicionales de la poesía criolla, habituales en encuentros de payadores, celebraciones de campo y tertulias de canto a lo humano y lo divino. Aquí conviven décimas, sextillas, cuecas, brindis, banquillo, personificaciones, junto a sonetos y cuentos breves heredados de las veladas alrededor del fuego. Cada molde guarda con humor y cariño lo que sus colegas y amigos quisieron recordar: los viajes, los trenes, las mañas de taller y una amistad construida turno a turno en medio del desierto.
 
-Estas páginas están pensadas para leerse en voz alta, cantarse o abrirse al azar cuando den ganas de sonreír. Cuando un amigo así baja del cerro por última vez, el desierto se siente un poco más quieto. Que cada estrofa acompañe a Roberto en su nuevo viaje, con la misma alegría y chispa que dejó grabada en nuestros corazones.
+Estas páginas están pensadas para leerse en voz alta, cantarse o abrirse al azar cuando den ganas de sonreír. En su ceremonia de despedida incluso cantamos algunas estrofas y cuecas y, por la expresión de Roberto, varios versos parecen haber dado justo en el clavo. Que cada página acompañe a Roberto en su nuevo viaje, con la misma alegría y chispa que dejó grabada en nuestros corazones.
 
 *-- Juan Pablo Gil, Paranal 2006.*
 
