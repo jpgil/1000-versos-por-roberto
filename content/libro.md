@@ -33,29 +33,26 @@ omitir:
 > Mil versos repartidos en diversas obras. Se cuentan solo los versos de los poemas: las líneas de los cuentos no son versos, y tampoco los títulos ni las aclaraciones en paréntesis.
 > Recuento actual: **1003 versos** en poemas (meta superada en 3). De ellos, 949 escritos y 54 pendientes (el encuartetado de Ruth Barrales).
 
-## ÍNDICE
+## Índice
 
-- [[#INTRODUCCIÓN]]
-- [[#I - SONETO]]
-- [[#II - BIOGRAFÍA NO OFICIAL]]
-  - 1 - Presentación · 2 - Los inicios · 3 - En el trabajo · 4 - Trenes · 5 - Costumbres y anécdotas · 6 - Despedida
-- [[#III - CUECAS]]
-- [[#IV - EL ESPEJO Y LA ESTRELLA]]
-- [[#V - BANQUILLO]]
-- [[#VI - BRINDIS]]
-- [[#VII - El ROBO DEL TREN]]
-- [[#VIII - CUECA LARGA DE INSTRUMENTACIÓN]]
-- [[#IX - La Misa en Paranal]]
-- [[#X - Formas poéticas]]
-  - 1 Anafórica · 2 Con eco · 3 Redoblada · 4 Recortada · 5 Ovillejo · 6 Décima encuartetada
-- [[#XI - Entrevista a Roberto]]
-- [[#XII - Volvieron las Golondrinas (P. Bunout)]]
-- [[#XIII - SONETO]]
-- [[#Apéndice - Cuentos]]
-  - Haiku · Estación Loncoche
-- [[#Colaboradores]]
+- [Introducción](#Introducción)
+- [I - Soneto](#I%20-%20Soneto)
+- [II - Biografía no oficial](#II%20-%20Biografía%20no%20oficial)
+- [III - Cuecas](#III%20-%20Cuecas)
+- [IV - El espejo y la estrella](#IV%20-%20El%20espejo%20y%20la%20estrella)
+- [V - Banquillo](#V%20-%20Banquillo)
+- [VI - Brindis](#VI%20-%20Brindis)
+- [VII - El robo del tren](#VII%20-%20El%20robo%20del%20tren)
+- [VIII - Cueca larga de instrumentación](#VIII%20-%20Cueca%20larga%20de%20instrumentación)
+- [IX - La Misa en Paranal](#IX%20-%20La%20Misa%20en%20Paranal)
+- [X - Formas poéticas](#X%20-%20Formas%20poéticas)
+- [XI - Entrevista a Roberto](#XI%20-%20Entrevista%20a%20Roberto)
+- [XII - Volvieron las golondrinas (P. Bunout)](#XII%20-%20Volvieron%20las%20golondrinas%20(P.%20Bunout))
+- [XIII - Soneto](#XIII%20-%20Soneto)
+- [Apéndice - Cuentos](#Apéndice%20-%20Cuentos)
+- [Colaboradores](#Colaboradores)
 
-## INTRODUCCIÓN
+## Introducción
 
 Este cuaderno reúne versos y cuentos para despedir a Roberto Castillo en su jubilación, este 2026, tras casi cuarenta años entre La Silla, el *site testing* y Paranal. Quienes compartimos turnos con él sabemos que su paso por el cerro vive tanto en la criogenia y la instrumentación como en los llamados por radio, las sobremesas del grupo, las risas de pasillo y esa forma suya de aparecer justo cuando hacía falta.
 
@@ -65,7 +62,7 @@ Estas páginas están pensadas para leerse en voz alta, cantarse o abrirse al az
 
 *-- Juan Pablo Gil, Paranal 2006.*
 
-## I - SONETO
+## I - Soneto
 
 Que cante algún cantor como esa estrella
 que mira su cabello y alma blanca
@@ -85,10 +82,10 @@ Hoy veo más desierto este desierto
 mi corazón palpita acongojado,
 cantor, canta tus versos por Roberto.
 
-## II - BIOGRAFÍA NO OFICIAL
+## II - Biografía no oficial
 *(Adaptación libre al estilo del Martín Fierro, en sextillas hernandianas)*
 
-**1 - PRESENTACION**
+### 1 - Presentación
 
 Aquí les vengo a cantar
 para que el mundo se asombre
@@ -133,7 +130,7 @@ que hacía el cambio de aceite
 del LADA allá en Concepción.
 
 
-**2 - LOS INICIOS**
+### 2 - Los inicios
 
 Fue todo en el mismo día:
 llegó la carta esperada
@@ -185,7 +182,7 @@ Como pollito de campo
 me gustaría morir".
 
 
-**3 - EN EL TRABAJO**
+### 3 - En el trabajo
 
 Sureño de corazón
 y no estoy exagerando
@@ -230,7 +227,7 @@ Pedro Mardones tenía
 que avivarle la memoria.
 
 
-**4 - TRENES**
+### 4 - Trenes
 
 Tiene una pasión este hombre
 que a la ley no se somete
@@ -275,7 +272,7 @@ es lo más emocionante
 que ven llegando a destino.
 
 
-**5 - COSTUMBRES Y ANECDOTAS**
+### 5 - Costumbres y anécdotas
 
 Es consabido ritual
 en el bar del aeropuerto
@@ -327,7 +324,7 @@ y con cara de inocente
 dijo "con la cornetita".
 
 
-**6 - DESPEDIDA**
+### 6 - Despedida
 
 Nunca pone mala cara
 ni habrá nunca quien la vea
@@ -364,9 +361,9 @@ así el hombre se entretiene
 porque Roberto no tiene
 ni feisbúc ni celular.
 
-## III - CUECAS
+## III - Cuecas
 
-1 - *(Por despedida)*
+### 1 - Por despedida
 
 Se nos jubila Roberto
 qué pena pa las chiquillas
@@ -387,7 +384,7 @@ A brindar los invito
 por Robertito
 
 
-2 - *(En su viaje a Escocia)*
+### 2 - La "Escocesa"
 
 A Edimburgo fue Roberto
 Con su corazón valiente
@@ -408,7 +405,7 @@ Perdió falda y camisa
 ¡Tito que risa!
 
 
-3 - *(Escrita en pandemia)*
+### 3 - Escrita en pandemia
 
 Cueca del confinamiento
 del Robertito Castillo
@@ -429,7 +426,7 @@ Nunca los tiene igual
 en Paranal
 
 
-4 - *(por cuerpo repartido)*
+### 4 - Por cuerpo repartido
 
 Roberto dejó las botas
 en la estación de Victoria
@@ -449,11 +446,10 @@ por despistado
 La sonrisa galante
 en Chiguayante.
 
-
-**5 - FONDA DE ROBERTO**
+### 5 - Fonda de Roberto
 
 Todos bailan en la fonda
-De Robertito Castillo
+De Robertito Castillo 
 Bailan los momios los rojos
 Y bailan los amarillos
 
@@ -462,15 +458,15 @@ A la tarima
 Bailen los jubilados
 Bailen las primas
 
-Bailen las primas sí
+Bailen las primas sí 
 Flacas y esbeltas
-Agiten los pañuelos
+Agiten los pañuelos 
 Den media vuelta
 
-Baila el Tito y agita
+Baila el Tito y agita 
 La cornetita
 
-## IV - EL ESPEJO Y LA ESTRELLA
+## IV - El espejo y la estrella
 *(Personificación, juego de payadores)*
 
 *Estrella:* Enciendo la noche oscura
@@ -533,7 +529,7 @@ pero esta fue algo más bella
 Dice hasta pronto el espejo
 nuevo amigo de la estrella.
 
-## V - BANQUILLO
+## V - Banquillo
 *(Juego tradicional entre payadores)*
 
 *Presentador:* 
@@ -548,7 +544,7 @@ no se pase pa la punta
 cuando oiga alguna pregunta
 responda desde el Banquillo.
 
-1 - *Lupchi:* 
+*1 - Lupchi:* 
 Dicen que era conocido
 preparando cataplasmas
 ¿Es cierto que en Paranal
@@ -559,7 +555,7 @@ pero logrará que admita
 que curaba los dolores
 usando la cornetita.
 
-2 - *Fernando:* 
+*2 - Fernando:* 
 Tenía de amigo un ave,
 Kiki, que era muy bonito
 Díganos en qué reunión
@@ -570,7 +566,7 @@ Kiki el tierno pajarito
 pero si se me paró
 Deja recordar, papito
 
-3 - *Mario*: 
+*3 - Mario:* 
 Hay alguien en esta tropa
 que es un jefe respetado
 ¿A quién del norte de Europa
@@ -581,7 +577,7 @@ pero tiene que entenderlo
 a este jefe buen amigo
 no hay que oírlo, hay que quererlo
 
-4 - *Sergio Abadie:* 
+*4 - Sergio:* 
 Sabe que en Chile tenemos 
 vinos de fama mundial
 Cuando fue para Alemania
@@ -592,7 +588,7 @@ mi gusto no se rebaja
 ahora soy más selectivo
 Ya no tomo vino en caja
 
-5 - *Juan Beltrán:* 
+*5 - Juan Beltrán:* 
 Los domingos hay asado
 Pa todos en Paranal
 ¿Por qué tiene menos carne
@@ -604,10 +600,10 @@ le digo que a este tarrito
 "toavía" le queda manjar
 
 
-## VI - BRINDIS
+## VI - Brindis
 *(Donde corresponde, reescritura en brindis de saludos reales en el libro de despedidas)*
 
-1
+### 1
 
 Es horario de trabajo
 ahora no puedo brindar
@@ -620,7 +616,7 @@ y soy bebedor experto
 pa festejar a Roberto
 les traje "tecito frío".
 
-2
+### 2
 
 Brindo porque yo me acuerdo
 que vestía, "humildemente",
@@ -633,7 +629,7 @@ Que dormía en su cabeza?
 Por esas lindas rarezas
 Brindemos por Robertito
 
-3 - *(Para la ceremonia de treinta años en la ESO)*:
+### 3 - Para la ceremonia de treinta años en la ESO
 
 Brindaré por los festejos
 De dos miembros de este gremio
@@ -646,7 +642,7 @@ Pero buenos de verdad
 Brindo por Nico Haddad
 Y por Roberto Castillo.
 
-4 - *(En pandemia):*
+### 4 - En pandemia
 
 Brindo por instrumentistas
 con mi vaso de aguardiente
@@ -659,7 +655,7 @@ siempre alguno se la ingenia
 y el experto en criogenia
 derritió hasta el Polo Norte.
 
-5 - *(de parte de Pierre Bourget):*
+### 5 - De parte de Pierre Bourget
 
 Brindo pues, como mi hermano
 un diciembre veintisiete
@@ -672,7 +668,7 @@ la ropa, las botas lindas
 de tu alma no prescindas
 allá, vayas donde vayas.
 
-6 - *(de parte de Luis Caniguante)*
+### 6 - De parte de Luis Caniguante
 
 Brindaré por el mensaje
 que Gaby le envió a Roberto
@@ -685,7 +681,7 @@ fue subiendo de a poquito:
 "Gracias tío Robertito 
 Muchos besos, ¡qué terrible!"
 
-7 - *(de parte de Javier Valenzuela)*
+### 7 - De parte de Javier Valenzuela
 
 Brindo por tu buen humor
 tus zapatos a la moda
@@ -698,7 +694,7 @@ seguro compartiremos
 porque somos y seremos
 un par de Huasos de Conce
 
-8 - *(de parte de Fernando Salgado)*
+### 8 - De parte de Fernando Salgado
 
 Brindaré por tu elegancia
 tu carisma ineludible
@@ -712,7 +708,7 @@ a niños maravillados
 ¡y está pagado, papito!
 
 
-9 - *(de parte de Juan Beltrán)*
+### 9 - De parte de Juan Beltrán
 
 Brindo en esta despedida
 porque aprecio tu talento,
@@ -725,7 +721,7 @@ y lo digo cabizbajo,
 te vas, quizás, del trabajo
 pero no del corazón
 
-10 - *(de parte de Antonio Manescau)*
+### 10 - De parte de Antonio Manescau
 
 Brindo y levanto la ceja
 porque yo me enternecí
@@ -738,8 +734,7 @@ aún no sé cuándo se aplica
 y por mucho que estudiado
 ¡yo no sé que significa!
 
-
-## VII - El ROBO DEL TREN
+## VII - El robo del tren
 *(Forma "Romance")*
 
 Una noche en Paranal
@@ -810,7 +805,7 @@ si el trencito le robaron
 fue por ser tan carbonero.
 
 
-## VIII - CUECA LARGA DE INSTRUMENTACIÓN
+## VIII - Cueca larga de instrumentación
 
 En este grupo variopinto
 Andan todo el día contentos
@@ -926,7 +921,7 @@ Tito enfría con leña
 la criogenia.
 
 ## IX - La Misa en Paranal
-*(Décima glosada a tres manos. Con lo ocurrido en la misa a lo poeta del jueves 17 de diciembre, 2026, en la capilla de Paranal)*
+*(Décima glosada a tres manos. Relato de la misa a lo poeta en la capilla de Paranal)*
 
 BENDITA SEA TU PUREZA
 Y ETERNAMENTE LO SEA
@@ -940,7 +935,7 @@ MÍRAME CON COMPASIÓN
 NO ME DEJES, MADRE MÍA
 
 
-1 - *Juan Pablo Gil:*
+### 1 - Juan Pablo Gil:
 
 Un día de cielo abierto
 después del atardecer
@@ -965,7 +960,7 @@ siempre será recordada
 Y ETERNAMENTE LO SEA"
 
 Cuando improvisa, Ruth brilla,
-sus versos siempre se esmeran
+sus versos siempre se esmeran 
 por eso la consideran
 patrimonio de Placilla.
 Y para más maravilla
@@ -975,49 +970,51 @@ pues es un buen payador
 y lo hace con amor
 PUES TODO UN DIOS SE RECREA
 
-2 - *Ruth Barrales:*
+
+### 2 - Ruth Barrales:
 
 Tengo listo el equipaje
 y ya partí al Paranal,
 llevo un alma musical
 y mil versos en mi viaje.
 Por Roberto que es el paje
-aquí saco mi destreza
-de la rima la pureza
-por la madre de Jesús
+aquí saco mi destreza 
+de la rima la pureza 
+por la madre de Jesús 
 pues su vientre dio la luz
-EN TAN GRACIOSA BELLEZA
+EN TAN GRACIOSA BELLEZA 
 
 La belleza que estremece
-la mente y el corazón
+la mente y el corazón 
 que adorna con la razón
 ese campo que se mece.
 Con lucidez que enternece
-las fibras de la nobleza
+las fibras de la nobleza 
 que se afincó con presteza
-en el alma de Roberto
+en el alma de Roberto 
 y que es un potente injerto
-A TI CELESTIAL PRINCESA
+A TI CELESTIAL PRINCESA 
 
-Aquí, Óscar, Juan Pablo y Ruth
-con un verso muy sencillo
+Aquí, Óscar, Juan Pablo y Ruth 
+con un verso muy sencillo 
 para Roberto Castillo
 con la fuerza del mamut
-Hacen leíble su debut
-para dar gran alegría
-con canto y con poesía
+Hacen leíble su debut 
+para dar gran alegría 
+con canto y con poesía 
 a quienes quieran leer
 también para ti mujer
 VIRGEN SAGRADA MARÍA
 
-3 - *Padre Oscar Zamora*
+
+### 3 - Padre Oscar Zamora
 
 Me pareció muy extraño,
-tan tremenda invitación,
+tan tremenda invitación, 
 mas Dios en toda ocasión,
 Te espera con su rebaño.
 Siendo yo el mas uraño,
-entre tanta cofradía
+entre tanta cofradía 
 me animé y con alegría
 compartir mi santo oficio
 y dije "mi sacrificio"
@@ -1030,7 +1027,7 @@ con devoción y sin prisa.
 Con lágrimas con sonrisa,
 con grata presentación,
 Gracias a la invitación
-que pudimos ofrecer
+que pudimos ofrecer 
 entre el hombre y la mujer,
 ALMA, VIDA Y CORAZÓN
 
@@ -1045,25 +1042,26 @@ no importa cual sea la rueda,
 Señor para que yo pueda
 MÍRAME CON COMPASIÓN
 
-4 - *A tres razones (Juan Pablo, Oscar, Ruth)*
+
+### 4 - A tres razones (Juan Pablo, Oscar, Ruth)
 
 La despedida se ordena
 de esta historia singular
 fue muy hermoso encontrar
 en la altura gente buena.
-Con una versada amena
-sembramos la poesía
+Con una versada amena 
+sembramos la poesía 
 Para volver otro día
 conservémonos de pie,
-que nos cobije la fe
+que nos cobije la fe 
 NO ME DEJES, MADRE MÍA
 
 
 
 ## X - Formas poéticas
-*(Tipos de construcciones usadas por payadores chilenos)*
+*(Tradicionalmente usadas por payadores chilenos)*
 
-*(Décima anafórica)*
+### 1 - Décima anafórica
 
 ¿Quién con trenes se conmueve?
 ¿Quién rescata trastos viejos?
@@ -1076,31 +1074,33 @@ NO ME DEJES, MADRE MÍA
 ¿Quién es uno entre millones?
 Quién será... más que Roberto.
 
-### Décimas con eco
 
-Autodidacta, ROBERTO
-ROBERTO quiso PULIR
-PULIR su espejo y SENTIR
-SENTIR que era un gran EXPERTO.
-EXPERTO era, y DESPIERTO
-DESPIERTO con tacto FINO
-FINO hizo el CRISTALINO
-CRISTALINO que se VEA
-SE VEA pulir con BREA
+### 2 - Décimas con eco
+
+Autodidacta, ROBERTO  
+ROBERTO quiso PULIR  
+PULIR su espejo y SENTIR  
+SENTIR que era un gran EXPERTO.  
+EXPERTO era, y DESPIERTO  
+DESPIERTO con tacto FINO  
+FINO hizo el CRISTALINO  
+CRISTALINO que se VEA  
+SE VEA pulir con BREA  
 BREA robada al CAMINO.
 
-Trabajaba y se DECÍA
-SE DECÍA NO ME ASUSTA,
-NO ME ASUSTA pues ME GUSTA
-ME GUSTA la ASTRONOMÍA
-ASTRONOMÍA y PORFÍA
-PORFÍA en pos de su SUEÑO
-SUEÑO en el que puso EMPEÑO
-EMPEÑO con que TRABAJÓ
-TRABAJÓ tanto y GANÓ
+Trabajaba y se DECÍA  
+SE DECÍA NO ME ASUSTA,  
+NO ME ASUSTA pues ME GUSTA  
+ME GUSTA la ASTRONOMÍA  
+ASTRONOMÍA y PORFÍA  
+PORFÍA en pos de su SUEÑO  
+SUEÑO en el que puso EMPEÑO  
+EMPEÑO con que TRABAJÓ  
+TRABAJÓ tanto y GANÓ  
 GANÓ al final el SUREÑO
 
-### Décima redoblada
+
+### 3 - Décima redoblada
 
 Chiguayante y Concepción
 Concepción y Chiguayante
@@ -1113,7 +1113,8 @@ En el andén va sonriendo
 En pos del vaivén corriendo
 Corriendo en pos del vaivén.
 
-### Décima recortada
+
+### 4 - Décima recortada
 
 Sin pedir ningún permi
 se le ocurrió en buena ho
@@ -1121,12 +1122,13 @@ armarse su telesco
 con la copa de su ti
 Aunque era cristal fi
 al fin tenía un jugue
-que lo montó con esme
-lo alineó con el espe
+que lo montó en el espe
+dando sutiles reto
 y lo sacaba de no
 para mirar hacia el cie
 
-### Ovillejo
+
+### 5 - Forma "Ovillejo"
 
 ¿Quién resuelve los entuertos?
 *Roberto*
@@ -1142,13 +1144,20 @@ con enorme corazón
 y le dicen con razón
 *Roberto, es un bello humano*
 
+
+### 6 - Décima encuartetada 
+*Autora: Ruth Barrales*
+
+Versos por enviar.
+
+
 ## XI - Entrevista a Roberto
 *(Décimas encadenadas, a partir de una entrevista a Roberto Castillo)*
 
 Nunca tuvo nada propio
 desde su más tierna infancia
 pero con tino y constancia
-de invenciones hizo acopio
+de invenciones hizo acopio.
 Fabricó su telescopio
 en un rincón de la alcoba
 y una lágrima le roba
@@ -1191,7 +1200,7 @@ EN UN HOYO JUNTO AL RÍO
 
 EN UN HOYO JUNTO AL RÍO
 ajustó, cosa más fina,
-una lente con cuerina
+una lente con cuerina 
 para mirar al vacío.
 Pero cerca había un desvío
 con la casa de un pelmazo,
@@ -1222,7 +1231,7 @@ pudo ver, con gran fortuna,
 junto a Júpiter sus lunas
 y el anillo de Saturno.
 
-## XII - Volvieron las Golondrinas (P. Bunout)
+## XII - Volvieron las golondrinas (P. Bunout)
 *(Versos enviados por Pablo Bunout)*
 
 La vida entre los jardines
@@ -1275,7 +1284,7 @@ Con un Castillo de cuento.
 
 Volvieron las golondrinas...
 
-## XIII - SONETO
+## XIII - Soneto
 
 Fluye el río y en su devenir
 aleja y deja atrás días pasados
@@ -1295,11 +1304,9 @@ Allá donde tus pasos te encaminen
 que solo haya alegría en días postreros
 y nunca tus sonrisas se terminen.
 
-
-
 ## Apéndice - Cuentos
 
-**HAIKU**
+### 1 - HAIKU
 *(mención honrosa en "ESO in 100 words 2026")*
 
 A Roberto le encantaban los Haiku, poemas japoneses que en
@@ -1322,7 +1329,7 @@ lenguaje Humano dice:
 *o una luciérnaga?*
 
 
-**ESTACION LONCOCHE**
+### 2 - ESTACIÓN LONCOCHE
 
 El hombre levantó tranquilamente la vista mirando al joven
 enjuto, nervioso y de casco blanco, llegar corriendo hacia él.
@@ -1356,10 +1363,10 @@ bajo la lluvia los ponía tristes pero, sepa usté por qué,
 igual les gustaba, por eso prendían la caldera aunque no
 avanzaran. Si se llevan los rieles supongo que se juntarán
 en otra parte, no sé. Fíjese, anoche llovió y todavía hay
-olor a carbón...
+olor a carbón... 
 ¿Está llorando? Jeje, parece que es malo pal humo.
 
 ## Colaboradores
 Agradezco a sus amigos y colegas y que me enviaron historias, anécdotas y frases memorables, ellos son fuente inagotable de las historias de Roberto. Los menciono acá sin más orden que el azar y si alguno se me quedó en el tintero, me sabrá perdonar.
 
-Michael Cantzler, Sergio Abadie, Javier Valenzuela, Jorge "Mono" Santana, Pierre Bourget, Maxime Boccas, Andrea Acuña, Guillaume Blanchard, Pablo Bunout, Guillermo Valdés, Aldo Pizarro, Juan Beltrán, Gonzalo Rovere, Leonel Rivas, Antonio Manescau, Rodrigo Parra, Andrés Pino, Iván Muñoz, Luis Caniguante, Rodrigo Huerta, Mario Tapia, Eduardo Garcés, Fernando Salgado, Patricia Guajardo, Ruth Barrales, Padre Oscar Zamora Umaña.
+Michael Cantzler, Jorge Pilquinao, Sergio Abadie, Javier Valenzuela, Jorge "Mono" Santana, Pierre Bourget, Maxime Boccas, Andrea Acuña, Guillaume Blanchard, Pablo Bunout, Guillermo Valdés, Aldo Pizarro, Juan Beltrán, Gonzalo Rovere, Leonel Rivas, Antonio Manescau, Rodrigo Parra, Andrés Pino, Iván Muñoz, Luis Caniguante, Rodrigo Huerta, Mario Tapia, Eduardo Garcés, Fernando Salgado, Patricia Guajardo, Ruth Barrales, Padre Oscar Zamora Umaña.
